@@ -1,0 +1,18 @@
+CARPETA /img — FOTOS DE CHINCHA
+============================
+
+Reemplaza los placeholders con tus fotos del valle.
+
+  hero-chincha.jpg       -> hero index (La Centinela dron)
+  centinela.jpg          -> banner guía
+  centinela-dron.jpg     -> CTA donaciones en index
+
+  paracas-hero.jpg, paracas-mapa.jpg, paracas-1/2/3.jpg (Cerro del Gentil)
+  topara-hero.jpg (Jahuay), topara-mapa.jpg
+  nazca-noco.jpg (geoglifos Ñoco), nazca-mapa.jpg
+  chincha-hero.jpg (Centinela), chincha-mapa.jpg, chincha-balsa.jpg
+  inca-centinela.jpg, inca-mapa.jpg (Qhapaq Ñan El Carmen)
+  donaciones-chincha.jpg, faena-centinela.jpg, qr-yape.png
+
+Tip: pide permiso al Museo de Sitio / MINCUL-DDC Ica para fotos de piezas.
+Tamaños: hero 1600x700 | tarjetas 800x500 | galería 600x400
