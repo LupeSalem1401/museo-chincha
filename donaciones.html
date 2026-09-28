@@ -2,147 +2,91 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Donaciones y Recompensas — Chincha Milenaria</title>
-  <meta name="description" content="Dona a La Centinela y desbloquea recompensas por nivel: postales, visitas, réplicas y placa de curaca.">
+  <title>Apoyo y Recompensas (Referencia) — HA Chincha Milenaria</title>
+  <meta name="description" content="Página referencial: cómo apoyar al proyecto HA y qué recompensas puedes recibir. Coordinación por WhatsApp +51 981 794 511. Sin pagos en línea.">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
   <style>
-    /* Recompensas desbloqueables por monto */
     .lista-recompensas{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.7rem}
-    .recompensa{display:flex;gap:.9rem;align-items:flex-start;background:#fffdf2;border:2px solid #8a7756;border-radius:6px;padding:.8rem 1rem;opacity:.45;filter:grayscale(.8);transition:all .25s ease}
+    .recompensa{display:flex;gap:.9rem;align-items:flex-start;background:linear-gradient(180deg,#fff8e2,#f3e2b0);border:2px solid var(--oro);border-radius:6px;padding:.8rem 1rem}
     .recompensa .icono{font-size:1.6rem;flex:0 0 auto}
     .recompensa strong{font-family:"Cinzel",serif;letter-spacing:.06em}
-    .recompensa .nivel{margin-left:auto;flex:0 0 auto;font-family:"Cinzel",serif;font-size:.75rem;letter-spacing:.1em;background:#3d3225;color:#e8c766;padding:.25rem .6rem;border-radius:20px;white-space:nowrap}
-    .recompensa.desbloqueada{opacity:1;filter:none;border-color:var(--oro);background:linear-gradient(180deg,#fff8e2,#f3e2b0);box-shadow:var(--sombra)}
-    .recompensa.desbloqueada .nivel{background:var(--terracota);color:#fff}
-    .botones-monto{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
-    .botones-monto button{font-family:"Cinzel",serif;padding:.5rem .9rem;border:2px solid #3d3225;border-radius:20px;background:#fffdf2;cursor:pointer}
-    .botones-monto button:hover{border-color:var(--oro);background:#fff0c0}
+    .recompensa .nivel{margin-left:auto;flex:0 0 auto;font-family:"Cinzel",serif;font-size:.75rem;letter-spacing:.1em;background:var(--terracota);color:#fff;padding:.25rem .6rem;border-radius:20px;white-space:nowrap}
+    .aviso-referencia{background:#3d3225;color:#ffe9a8;border:2px dashed var(--oro);border-radius:6px;padding:1rem 1.2rem;margin:1.2rem 0}
+    .contacto-grande{font-family:"Cinzel",serif;font-size:1.4rem;letter-spacing:.06em;background:#2e5d33;color:#fff;padding:1rem;border-radius:6px;text-align:center;margin:1rem 0}
+    .contacto-grande a{color:#ffe9a8}
   </style>
 </head>
 <body>
-  <div class="cinta-museo">✦ Muro de benefactores · Mientras más dones, más recompensas desbloqueas ✦</div>
+  <div class="cinta-museo">✦ HA · Página referencial · Aquí no se procesan pagos ✦</div>
   <nav class="nav-piedra"><div class="nav-inner">
-    <a class="logo" href="index.html"><span class="logo-sello">♥</span><span><strong>CHINCHA MILENARIA</strong><span>Atlas del Valle</span></span></a>
+    <a class="logo" href="index.html"><img class="logo-img" src="img/logo-ha.png" alt="Logo HA"><span><strong>HA · CHINCHA MILENARIA</strong><span>Atlas del Valle</span></span></a>
     <button class="btn-hamburguesa">☰</button>
-    <div class="menu"><a href="index.html">Índice</a><a href="cultura-paracas.html">Paracas</a><a href="cultura-topara.html">Topará</a><a href="cultura-nazca.html">Nazca</a><a href="cultura-chincha.html">Chincha</a><a href="cultura-inca.html">Inca</a><a href="donaciones.html" class="activo" style="border:2px solid var(--oro)">♥ Donar</a></div>
+    <div class="menu"><a href="index.html">Índice</a><a href="cultura-paracas.html">Paracas</a><a href="cultura-topara.html">Topará</a><a href="cultura-nazca.html">Nazca</a><a href="cultura-chincha.html">Chincha</a><a href="cultura-inca.html">Inca</a><a href="talleres.html">Talleres</a><a href="tienda.html">Tienda</a><a href="cuento.html">Cuento</a><a href="donaciones.html" class="activo" style="border:2px solid var(--oro)">♥ Apoyar</a></div>
   </div></nav>
 
   <header class="hero">
     <div class="hero-fondo">
-      <!-- REEMPLAZA IMAGEN: img/donaciones-chincha.jpg (faena en La Centinela) -->
-      <img src="https://picsum.photos/seed/centinela-faena/1600/700" alt="Placeholder faena en La Centinela">
+      <img src="img/taller-02.jpg" alt="Foto real HA: taller en La Centinela">
     </div><div class="hero-velo"></div>
     <div class="hero-contenido">
-      <span class="etiqueta" style="color:var(--oro-claro);border-color:var(--oro)">Mecenas · Techar La Centinela 2026</span>
-      <h1>Dona y desbloquea recompensas</h1>
-      <p>Igual que antes (demo con Yape/Plin/PayPal por conectar), pero ahora <strong>tu monto desbloquea recompensas acumulables</strong>: escribe S/ 20, 50, 90, 200 o 350 y mira cómo se encienden abajo.</p>
-      <div class="hero-botones"><a class="btn btn-oro" href="#formulario">Probar recompensas ↓</a><a class="btn btn-piedra" href="index.html">← Índice</a></div>
-      <div class="datos-hero">
-        <div><strong>S/ 6,800</strong><span>Recaudado</span></div>
-        <div><strong>S/ 10,000</strong><span>Meta techar Centinela</span></div>
-        <div><strong>5</strong><span>Niveles de recompensa</span></div>
-      </div>
+      <span class="etiqueta" style="color:var(--oro-claro);border-color:var(--oro)">Referencia · Sin pagos en línea</span>
+      <h1>Cómo apoyar (referencia)</h1>
+      <p>Esta página es <strong>solo informativa</strong>: explica cómo puedes apoyar al proyecto <strong>HA · Puntos de Cultura R.D. N° 00104-2026</strong> y qué recompensas referenciales puedes recibir. <strong>No hay botones de pago ni QR.</strong></p>
+      <div class="hero-botones"><a class="btn btn-oro" href="#como-apoyar">Ver cómo apoyar ↓</a><a class="btn btn-piedra" href="index.html">← Índice</a></div>
     </div>
   </header>
 
-  <section class="seccion contenedor">
-    <span class="etiqueta">Termómetro de La Centinela</span>
-    <h2 class="titulo-grande">Cada sol tech un adobe</h2>
-    <div class="barra-progreso" style="margin:1.2rem 0;height:32px"><span></span></div>
-    <p><strong>68%.</strong> Con S/ 3,200 más techamos la Pirámide Central + señalizamos Tambo de Mora + talleres en El Carmen.</p>
-
-    <div id="planes" class="planes">
-      <div class="plan">
-        <div class="meta">Desde S/ 20 · Chasqui</div>
-        <div class="precio">S/ 20</div>
-        <h3>Fragmento</h3>
-        <ul><li>Postal digital La Centinela</li><li>Nombre en muro digital</li></ul>
-        <a class="btn btn-fantasma" href="#formulario" data-monto="20">Elegir S/ 20</a>
-      </div>
-      <div class="plan destacado">
-        <div class="meta">Desde S/ 90 · El más elegido</div>
-        <div class="precio">S/ 90</div>
-        <h3>Guardián ⭐</h3>
-        <ul><li>Todo lo de S/ 20 y S/ 50</li><li>Visita guiada a La Centinela</li><li>Certificado de mecenas</li></ul>
-        <a class="btn btn-oro" href="#formulario" data-monto="90">Elegir S/ 90</a>
-      </div>
-      <div class="plan">
-        <div class="meta">Desde S/ 350 · Curaca</div>
-        <div class="precio">S/ 350</div>
-        <h3>Gran Mecenas</h3>
-        <ul><li>Todo lo anterior</li><li>Placa física + réplica huaco</li><li>Cena carapulcra con arqueólogos</li></ul>
-        <a class="btn btn-fantasma" href="#formulario" data-monto="350">Elegir S/ 350</a>
-      </div>
+  <section id="como-apoyar" class="seccion contenedor">
+    <span class="etiqueta">Referencia HA</span>
+    <h2 class="titulo-grande">Apoyar en 3 pasos</h2>
+    <div class="aviso-referencia">⚠️ <strong>Aviso:</strong> aquí no se dona dinero en línea. Todo apoyo y recojo de recompensas se coordina directamente con el equipo HA.</div>
+    <div class="grid grid-3" style="margin-top:1.5rem">
+      <div class="tablilla"><div class="tablilla-cuerpo"><div class="meta">Paso 1</div><h3>Elige tu recompensa referencial</h3><p>Revisa la lista de abajo (imanes, llaveros, taller, Ludo). Son ejemplos de lo que el equipo suele entregar a colaboradores.</p></div></div>
+      <div class="tablilla"><div class="tablilla-cuerpo"><div class="meta">Paso 2</div><h3>Escríbenos por WhatsApp</h3><p>Coordina tu apoyo y el recojo de tu recompensa al número oficial del equipo. Indica tu nombre y qué recompensa te interesa.</p></div></div>
+      <div class="tablilla"><div class="tablilla-cuerpo"><div class="meta">Paso 3</div><h3>Recoge en el Mirador</h3><p>El recojo se coordina en el Mirador Turístico El Centinela, Panamericana Sur Km 185, o punto acordado con el equipo.</p></div></div>
     </div>
+    <div class="contacto-grande">📲 Coordinación y recojo: <a href="tel:+51981794511">+51 981 794 511</a></div>
   </section>
 
-  <section id="formulario" class="seccion contenedor grid grid-2" style="align-items:start">
-    <div class="form-pergamino">
-      <span class="etiqueta">Tablilla de ofrenda</span>
-      <h2>1 · Escribe tu monto y mira tu botín</h2>
-      <div class="botones-monto">
-        <button type="button" data-monto="20">S/ 20</button>
-        <button type="button" data-monto="50">S/ 50</button>
-        <button type="button" data-monto="90">S/ 90</button>
-        <button type="button" data-monto="200">S/ 200</button>
-        <button type="button" data-monto="350">S/ 350</button>
-      </div>
-      <form id="form-donacion">
-        <label for="nombre">Nombre del mecenas</label>
-        <input id="nombre" required placeholder="Ej. Rosa de El Carmen">
-        <label for="correo">Correo</label>
-        <input id="correo" type="email" required placeholder="tu@correo.com">
-        <label for="monto">Monto (S/) — las recompensas se encienden solas</label>
-        <input id="monto" type="number" min="1" value="90" required>
-        <p id="equivalencia" style="background:#efe0b8;border:1px dashed #8a7756;padding:.7rem;border-radius:4px"></p>
-
-        <h3 style="margin-bottom:0">Tu botín desbloqueado (<span id="contador">0</span>/5)</h3>
-        <ul class="lista-recompensas" id="lista-recompensas">
-          <li class="recompensa" data-min="20"><span class="icono">📜</span><span><strong>Nivel Chasqui</strong><br><small>Postal digital + nombre en muro web de La Centinela.</small></span><span class="nivel">S/ 20+</span></li>
-          <li class="recompensa" data-min="50"><span class="icono">🧵</span><span><strong>Nivel Tejedor</strong><br><small>+ Visita virtual + pack de stickers Paracas–Chincha.</small></span><span class="nivel">S/ 50+</span></li>
-          <li class="recompensa" data-min="90"><span class="icono">🏺</span><span><strong>Nivel Guardián ⭐</strong><br><small>+ Visita guiada a La Centinela + certificado firmado.</small></span><span class="nivel">S/ 90+</span></li>
-          <li class="recompensa" data-min="200"><span class="icono">⛵</span><span><strong>Nivel Mercader</strong><br><small>+ Réplica de huaco Chincha + charla privada con el equipo.</small></span><span class="nivel">S/ 200+</span></li>
-          <li class="recompensa" data-min="350"><span class="icono">👑</span><span><strong>Nivel Curaca</strong><br><small>+ Placa física en el museo + cena carapulcra con arqueólogos.</small></span><span class="nivel">S/ 350+</span></li>
-        </ul>
-
-        <label for="metodo">Método (placeholder)</label>
-        <select id="metodo"><option>Yape / Plin (por conectar QR)</option><option>Tarjeta (por conectar)</option><option>PayPal</option><option>Transferencia</option><option>Soy de Chincha: quiero faena voluntaria</option></select>
-        <label for="mensaje">Dedicatoria en el muro (opcional)</label>
-        <textarea id="mensaje" rows="3" placeholder="Por mi abuelo chincha, guardián de huacas..."></textarea>
-        <button class="btn btn-oro" type="submit" style="width:100%;margin-top:1.2rem">♥ Donar <span id="btn-monto">S/ 90</span> y reclamar botín</button>
-      </form>
-      <p id="mensaje-gracias" hidden style="margin-top:1rem;background:#2e5d33;color:#fff;padding:1rem;border-radius:6px">¡Gracias, mecenas de Chincha! Demo registrado. <a href="index.html" style="color:#ffe9a8">Volver al índice →</a></p>
-      <!-- PARA HACERLO REAL: pega aquí tu botón Yape/Plin/MercadoPago/PayPal -->
+  <section class="seccion contenedor grid grid-2" style="align-items:start">
+    <div>
+      <span class="etiqueta">Recompensas referenciales</span>
+      <h2>Ejemplos de lo que puedes recibir</h2>
+      <p>Lista <strong>referencial, no es una tienda en línea</strong>. Disponibilidad según stock del taller. Confirma por WhatsApp.</p>
+      <ul class="lista-recompensas">
+        <li class="recompensa"><span class="icono">🧲</span><span><strong>Imán HA</strong><br><small>Ej.: Huaca Centinela, Escudo Chincha, Frisos o Hatun Auca. Referencia: apoyo menor.</small></span><span class="nivel">Ref. base</span></li>
+        <li class="recompensa"><span class="icono">🔑</span><span><strong>Llavero HA</strong><br><small>Ej.: Jaguar, Guerrero, Pez o Pelícano. Motivos de fauna y guardianes chincha.</small></span><span class="nivel">Ref. base</span></li>
+        <li class="recompensa"><span class="icono">🏺</span><span><strong>Taller de cerámica</strong><br><small>Ej.: sesión de cerámica precolombina técnica Chincha en el Mirador (costo habitual S/ 10 con materiales).</small></span><span class="nivel">Ref. taller</span></li>
+        <li class="recompensa"><span class="icono">🎲</span><span><strong>Ludo Chincha</strong><br><small>Ej.: juego educativo con fichas Jaguar, Tótem, Pez y Pelícano. Colectivo Carpe Diem.</small></span><span class="nivel">Ref. juego</span></li>
+        <li class="recompensa"><span class="icono">👑</span><span><strong>Reconocimiento Curaca</strong><br><small>Ej.: mención en muro, certificado HA o réplica pequeña según colaboración. A coordinar.</small></span><span class="nivel">Ref. mayor</span></li>
+      </ul>
+      <div class="contacto-grande">📲 Para donar o recoger: <a href="tel:+51981794511">+51 981 794 511</a></div>
     </div>
 
     <div>
-      <span class="etiqueta">Transparencia chinchana</span>
-      <h2 class="titulo-grande" style="font-size:2rem">¿A dónde va tu ofrenda?</h2>
-      <!-- REEMPLAZA IMAGEN: img/faena-centinela.jpg -->
-      <img src="https://picsum.photos/seed/faena-chincha/700/420" alt="Placeholder faena Chincha" style="border:2px solid #3d3225;border-radius:6px;filter:sepia(.4);margin-bottom:1rem">
+      <span class="etiqueta">Transparencia HA</span>
+      <h2 class="titulo-grande" style="font-size:2rem">¿A qué se destina el apoyo?</h2>
+      <img class="img-marco" src="img/equipo-ha.jpg" alt="Equipo real HA">
       <table class="tabla-pergamino">
-        <tr><th>Destino en Chincha</th><th>%</th></tr>
-        <tr><td>Techo y drenaje La Centinela</td><td>40%</td></tr>
+        <tr><th>Destino en Chincha (referencial)</th><th>%</th></tr>
+        <tr><td>Conservación y drenaje La Centinela</td><td>40%</td></tr>
         <tr><td>Señalización Tambo de Mora + Ñoco</td><td>20%</td></tr>
         <tr><td>Guardianaje anti-huaqueo</td><td>15%</td></tr>
-        <tr><td>Talleres gratis El Carmen / Grocio Prado</td><td>20%</td></tr>
-        <tr><td>Operativo</td><td>5%</td></tr>
+        <tr><td>Talleres en El Carmen / Grocio Prado</td><td>20%</td></tr>
+        <tr><td>Operativo del equipo</td><td>5%</td></tr>
       </table>
-      <h3 style="margin-top:1.5rem">Ejemplo de recompensas</h3>
+      <h3 style="margin-top:1.5rem">Otras formas de apoyar (sin dinero)</h3>
       <ul>
-        <li><strong>S/ 20:</strong> techas 2 adobes → postal.</li>
-        <li><strong>S/ 90:</strong> techas 1 m² → visita guiada.</li>
-        <li><strong>S/ 350:</strong> techas 4 m² → placa con tu nombre.</li>
+        <li><strong>Faena voluntaria:</strong> limpieza de Huancor y La Centinela.</li>
+        <li><strong>Difusión:</strong> comparte el cuento Maiti y el Ludo Chincha.</li>
+        <li><strong>Talleres:</strong> asiste al Mirador Km 185 y lleva a tu familia.</li>
       </ul>
-      <div class="img-placeholder" style="border-radius:6px;margin-top:1rem">
-        <div>📷<br><small>PLACEHOLDER QR Yape<br><code>img/qr-yape.png</code></small></div>
-      </div>
-      <p style="margin-top:1rem">Sigue explorando: <a href="cultura-chincha.html">Reino Chincha ★</a> · <a href="cultura-paracas.html">Paracas</a> · <a href="index.html">Índice</a></p>
+      <p style="margin-top:1rem">Sigue explorando: <a href="cultura-chincha.html">Reino Chincha ★</a> · <a href="talleres.html">Talleres</a> · <a href="tienda.html">Tienda (referencial)</a></p>
     </div>
   </section>
 
-  <footer><div class="footer-grid"><div><h3 style="color:var(--oro-claro)">Chincha Milenaria</h3><p>Demo. Conecta Yape/Plin para fondos reales.</p></div><div><h4 style="color:var(--oro-claro)">Índice</h4><p><a href="index.html">Inicio</a><br><a href="cultura-chincha.html">Chincha</a><br><a href="cultura-inca.html">Inca</a></p></div><div><h4 style="color:var(--oro-claro)">Ayuda</h4><p><a href="donaciones.html">Donar</a><br><a href="index.html">Salas</a></p></div></div><div class="footer-base">© <span id="anio">2026</span> Chincha Milenaria · Gracias, mecenas ♥</div></footer>
+  <footer><div class="footer-grid"><div><h3 style="color:var(--oro-claro)">HA · Apoyo referencial</h3><p>Sin pagos en línea. Coordinación: +51 981 794 511.<br>Mirador El Centinela, Km 185.</p></div><div><h4 style="color:var(--oro-claro)">Índice</h4><p><a href="index.html">Inicio</a><br><a href="cultura-chincha.html">Chincha</a><br><a href="talleres.html">Talleres</a></p></div><div><h4 style="color:var(--oro-claro)">Ayuda</h4><p><a href="tienda.html">Tienda</a><br><a href="cuento.html">Cuento</a></p></div></div><div class="footer-base">© <span id="anio">2026</span> HA Chincha Milenaria · Gracias ♥</div></footer>
   <script src="js/main.js"></script>
 </body>
 </html>

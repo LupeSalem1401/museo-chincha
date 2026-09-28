@@ -81,6 +81,11 @@ img{max-width:100%;display:block}
 }
 .logo strong{font-family:"Cinzel",serif;font-size:1.05rem;letter-spacing:.12em;display:block;line-height:1}
 .logo span{font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:var(--oro-claro);opacity:.9}
+.logo-img{width:46px;height:46px;flex:0 0 46px;object-fit:contain;background:#f5ead0;border:2px solid var(--oro);border-radius:50%;padding:2px}
+.galeria-real img{filter:none!important}
+.img-marco{border:3px solid var(--oro);border-radius:6px}
+.logos-alianza{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:1rem}
+.logos-alianza img{height:64px;width:auto;background:#fffdf2;border:2px solid var(--oro);border-radius:6px;padding:4px}
 .menu{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
 .menu a{
   color:#f2e7c9;text-decoration:none;
@@ -183,8 +188,8 @@ img{max-width:100%;display:block}
   transition:transform .2s ease;
 }
 .tablilla:hover{transform:translateY(-5px)}
-.tablilla-img{position:relative;height:220px;overflow:hidden;background:#3a3126}
-.tablilla-img img{width:100%;height:100%;object-fit:cover;filter:sepia(.35)}
+.tablilla-img{position:relative;height:280px;overflow:hidden;background:#14100c;display:grid;place-items:center}
+.tablilla-img img{width:100%;height:100%;object-fit:contain;object-position:center;background:#14100c;padding:6px;filter:none}
 .tablilla-sello{
   position:absolute;top:12px;left:12px;
   background:var(--rojo-sello);color:#ffe9c4;
@@ -241,9 +246,17 @@ img{max-width:100%;display:block}
 .ficha dt{font-family:"Cinzel",serif;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#6b5a3e}
 .ficha dd{margin:0;font-weight:bold}
 .galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.galeria figure{margin:0;background:#111;color:#eee;border:2px solid var(--oro);border-radius:4px;overflow:hidden}
-.galeria img{height:180px;width:100%;object-fit:cover;filter:sepia(.3)}
-.galeria figcaption{padding:.6rem .8rem;font-size:.95rem;background:#242019}
+.galeria figure{margin:0;background:#14100c;color:#eee;border:2px solid var(--oro);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.galeria img{height:260px;width:100%;object-fit:contain;object-position:center;background:#14100c;padding:8px;filter:none}
+.galeria figcaption{padding:.6rem .8rem;font-size:.95rem;background:#242019;flex:1}
+.ficha img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;background:#fff8e2;padding:8px;margin:0 auto}
+.img-marco{display:block;width:100%;max-width:880px;height:auto;max-height:560px;object-fit:contain;margin:1.2rem auto;background:#fff8e2;padding:10px}
+.img-marco-vertical{max-height:640px;max-width:520px}
+.hero{min-height:540px;display:flex;align-items:stretch}
+.hero-fondo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:sepia(.25) contrast(1.05) brightness(.8)}
+.hero-contenido{width:100%}
+.foto-paisaje{aspect-ratio:16/9}
+.foto-retrato{aspect-ratio:3/4}
 
 /* Tablas */
 .tabla-pergamino{width:100%;border-collapse:collapse;background:#f8efD6;box-shadow:var(--sombra)}
