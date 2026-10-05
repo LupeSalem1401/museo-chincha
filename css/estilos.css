@@ -303,3 +303,110 @@ footer a{color:var(--oro-claro)}
   .nav-inner{flex-wrap:wrap}
   .seccion{padding:2.5rem 0}
 }
+
+/* ============================================================
+   PARCHE 2026-10: textos centrados + lectura continua + imagenes
+   - Los textos de las salas ya no van pegados a la izquierda:
+     titulos centrados, parrafos centrados con max-width y
+     justificado suave para lectura continua.
+   - Imagenes bien posicionadas: mismo alto, cover centrado,
+     sin bandas negras, marcos centrados.
+   ============================================================ */
+
+/* 1) Centrar cabeceras de seccion */
+.seccion.contenedor > .etiqueta,
+.seccion.contenedor > .titulo-grande,
+.seccion.contenedor > .subtitulo,
+.seccion.contenedor > h2,
+.seccion.contenedor > h3,
+.seccion-piedra .contenedor > .etiqueta,
+.seccion-piedra .contenedor > h2,
+.seccion-piedra .contenedor > p{
+  text-align:center;
+  margin-left:auto;
+  margin-right:auto;
+}
+.seccion.contenedor > .subtitulo,
+.seccion-piedra .contenedor > p{
+  max-width:72ch;
+}
+.titulo-grande{ text-wrap:balance; }
+.etiqueta{ display:table; margin-left:auto; margin-right:auto; }
+
+/* 2) Lectura continua: parrafos justificados centrados */
+.seccion p, .ficha dd, .tablilla-cuerpo p,
+.timeline-item p, .galeria figcaption{
+  text-align:justify;
+  text-justify:inter-word;
+  hyphens:auto;
+  line-height:1.7;
+}
+.seccion.contenedor > p,
+#ficha > p, #lineales > p{
+  max-width:75ch;
+  margin-left:auto;
+  margin-right:auto;
+  text-align:center;
+}
+#ficha > p.subtitulo, .seccion.contenedor > p.subtitulo{ text-align:center; }
+.ficha dd, .tablilla-cuerpo p, .timeline-item p{ text-align:justify; }
+.tablilla-cuerpo h3, .timeline-item h3,
+.galeria-real figcaption strong{ text-align:center; display:block; }
+.galeria figcaption{ text-align:center; }
+.tablilla-cuerpo .meta, .timeline-fecha{ text-align:center; display:block; }
+section h3{ text-align:center; }
+
+/* Ficha: columna texto centrada verticalmente, sin huecos a la izquierda */
+.ficha{ align-items:center; max-width:1020px; margin:1.5rem auto 0; }
+.ficha dl{ max-width:62ch; margin:0 auto; }
+.ficha > div:last-child{ display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.ficha > div:last-child p{ text-align:center; max-width:46ch; }
+
+/* 3) Imagenes bien posicionadas */
+.tablilla-img{ height:260px; overflow:hidden; background:#241f18; }
+.tablilla-img img{
+  width:100%; height:100%;
+  object-fit:cover; object-position:center 35%;
+  padding:0; background:#241f18;
+  transition:transform .35s ease;
+}
+.tablilla:hover .tablilla-img img{ transform:scale(1.04); }
+.galeria{ align-items:stretch; }
+.galeria figure{ height:100%; }
+.galeria img{
+  height:240px; width:100%;
+  object-fit:cover; object-position:center;
+  padding:0; background:#241f18;
+}
+.galeria-real figure{ background:#241f18; }
+.img-marco{
+  display:block; margin:1.4rem auto;
+  max-width:860px; width:100%; height:auto;
+  object-fit:contain; object-position:center;
+  background:#fff8e2; padding:10px;
+  box-shadow:var(--sombra);
+}
+.ficha img.img-marco{ margin:0 auto; max-height:380px; width:100%; object-fit:cover; }
+figure{ margin:0; }
+figure > img.img-marco{ margin:0 auto; }
+figcaption{ text-align:center; }
+
+/* Hero siempre centrado y recorte correcto */
+.hero-fondo img{ object-position:center 30%; }
+.hero-contenido{ text-align:center; }
+.hero-contenido p{ margin-left:auto; margin-right:auto; text-align:center; }
+.hero-botones, .datos-hero{ justify-content:center; }
+
+/* Tablas y paginacion centradas */
+.tabla-pergamino{ max-width:980px; margin:1.5rem auto 0; }
+.tabla-pergamino td{ text-align:left; }
+.paginacion-culturas{ justify-content:center; }
+
+/* Bloque descargas PDF */
+.bloque-pdf{
+  max-width:980px; margin:2rem auto 0;
+  background:#fbf3dc; border:2px solid #3d3225; border-radius:8px;
+  padding:1.6rem; box-shadow:var(--sombra); text-align:center;
+}
+.bloque-pdf .hero-botones{ justify-content:center; }
+.bloque-pdf small{ opacity:.8; }
