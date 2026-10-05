@@ -410,3 +410,17 @@ figcaption{ text-align:center; }
 }
 .bloque-pdf .hero-botones{ justify-content:center; }
 .bloque-pdf small{ opacity:.8; }
+
+/* Linea del tiempo con fotos (proceso escultura Mirador) */
+.timeline-fotos{
+  display:grid; gap:.7rem; margin-top:1rem;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+}
+.timeline-fotos a{ display:block; }
+.timeline-fotos img{
+  width:100%; height:200px; object-fit:cover; object-position:center;
+  border:2px solid var(--oro); border-radius:4px; background:#241f18;
+  transition:transform .25s ease;
+}
+.timeline-fotos img:hover{ transform:scale(1.03); }
+.timeline-item .timeline-fotos{ margin-bottom:.3rem; }
