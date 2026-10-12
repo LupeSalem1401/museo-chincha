@@ -428,12 +428,17 @@ figcaption{ text-align:center; }
 /* Fotos de talleres: se ven COMPLETAS, sin recorte.
    (El resto de timeline-fotos, ej. escultura del Mirador, sigue con cover.) */
 .timeline-fotos.fotos-taller{ grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); align-items:start; }
-.timeline-fotos.fotos-taller a{ display:flex; }
+.timeline-fotos.fotos-taller a{ display:block; }
 .timeline-fotos.fotos-taller img{
-  height:auto; max-height:420px; object-fit:contain; object-position:center;
+  width:100%; height:auto; max-height:420px; object-fit:contain; object-position:center;
   background:#f4e8cd; padding:6px;
 }
 .timeline-fotos.fotos-taller img:hover{ transform:scale(1.02); }
+
+/* Bloques de UNA sola foto (afiche/poster vertical):
+   marco centrado y del ancho acorde a la imagen, no a toda la fila. */
+.timeline-fotos.fotos-taller.una-foto{ display:flex; justify-content:center; }
+.timeline-fotos.fotos-taller.una-foto a{ width:min(400px,100%); }
 
 /* ============================================================
    PARCHE 2026-10-12: arte/dibujos se ven COMPLETOS
