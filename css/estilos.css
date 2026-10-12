@@ -440,10 +440,7 @@ figcaption{ text-align:center; }
 .timeline-fotos.fotos-taller.una-foto{ display:flex; justify-content:center; }
 .timeline-fotos.fotos-taller.una-foto a{ width:min(400px,100%); }
 
-/* Mosaico "Manos chinchanas" (2 verticales + 3 horizontales):
-   retícula fija de 6 columnas en 2 filas del mismo alto.
-   Fila 1: 3 fotos · Fila 2: 2 fotos. Todo queda como un rectángulo
-   y cada foto se ve completa (contain, sin recorte). */
+/* Mosaico "Manos chinchanas" (2 verticales + 3 horizontales): */
 .timeline-fotos.mosaico-s1{ grid-template-columns:repeat(6,1fr); }
 .timeline-fotos.mosaico-s1 a:nth-child(1),
 .timeline-fotos.mosaico-s1 a:nth-child(2),
@@ -456,6 +453,15 @@ figcaption{ text-align:center; }
   .timeline-fotos.mosaico-s1 a:nth-child(n){ grid-column:auto; }
   .timeline-fotos.mosaico-s1 img{ height:auto; }
 }
+
+/* Galerías de fotos completas (fichas del Ludo, Inca, Chincha):
+   marcos parejos del mismo alto, imagen contenida sin recorte,
+   fondo papiro para que el contorno se vea limpio. */
+.galeria.galeria-contenida img{
+  height:300px; object-fit:contain; object-position:center;
+  background:#f4e8cd; padding:10px;
+}
+.galeria.galeria-contenida figure{ background:#2a2116; }
 
 /* ============================================================
    PARCHE 2026-10-12: arte/dibujos se ven COMPLETOS
