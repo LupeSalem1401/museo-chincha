@@ -425,6 +425,16 @@ figcaption{ text-align:center; }
 .timeline-fotos img:hover{ transform:scale(1.03); }
 .timeline-item .timeline-fotos{ margin-bottom:.3rem; }
 
+/* Fotos de talleres: se ven COMPLETAS, sin recorte.
+   (El resto de timeline-fotos, ej. escultura del Mirador, sigue con cover.) */
+.timeline-fotos.fotos-taller{ grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); align-items:start; }
+.timeline-fotos.fotos-taller a{ display:flex; }
+.timeline-fotos.fotos-taller img{
+  height:auto; max-height:420px; object-fit:contain; object-position:center;
+  background:#f4e8cd; padding:6px;
+}
+.timeline-fotos.fotos-taller img:hover{ transform:scale(1.02); }
+
 /* ============================================================
    PARCHE 2026-10-12: arte/dibujos se ven COMPLETOS
    - Solo los dibujos (hist-*.png, lineales) llevan clase .arte:
