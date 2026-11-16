@@ -64,7 +64,7 @@ img{max-width:100%;display:block}
   box-shadow:0 4px 18px rgba(0,0,0,.35);
 }
 .nav-inner{
-  max-width:1180px;margin:0 auto;
+  max-width:1360px;margin:0 auto;
   display:flex;align-items:center;justify-content:space-between;
   padding:.8rem 1.2rem;gap:1rem;
 }
@@ -86,11 +86,11 @@ img{max-width:100%;display:block}
 .img-marco{border:3px solid var(--oro);border-radius:6px}
 .logos-alianza{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:1rem}
 .logos-alianza img{height:64px;width:auto;background:#fffdf2;border:2px solid var(--oro);border-radius:6px;padding:4px}
-.menu{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.menu{display:flex;gap:.25rem;align-items:center;flex-wrap:wrap}
 .menu a{
   color:#f2e7c9;text-decoration:none;
-  font-family:"Cinzel",serif;font-size:.85rem;letter-spacing:.08em;
-  padding:.6rem .9rem;border-radius:2px;
+  font-family:"Cinzel",serif;font-size:.78rem;letter-spacing:.04em;
+  padding:.45rem .6rem;border-radius:2px;
   border:1px solid transparent;
 }
 .menu a:hover,.menu a.activo{
@@ -488,3 +488,92 @@ img.img-marco.arte{
   max-height:none; object-fit:contain;
 }
 figure.arte figcaption{ background:#2a2116; }
+
+/* ============================================================
+   Fondo animado de tarjetas — portada y cabeceras
+   Se inyecta desde js/interactivo.js en .portada-ha, header.hero
+   y .cabecera-experiencia. Llena el fondo en vertical y horizontal.
+   ============================================================ */
+.fondo-cartas{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:.7rem;
+  overflow:hidden;
+  pointer-events:none;
+  opacity:.5;
+}
+.fondo-cartas-fila{flex:0 0 auto;overflow:hidden}
+.fondo-cartas-pista{
+  display:flex;
+  width:max-content;
+  animation:deslizarCartas var(--dur,60s) linear infinite;
+  animation-direction:var(--sentido,normal);
+  will-change:transform;
+}
+.fondo-cartas-grupo{display:flex;gap:.7rem;padding-right:.7rem}
+.fondo-cartas figure{
+  position:relative;
+  flex:0 0 auto;
+  width:190px;
+  height:120px;
+  margin:0;
+  border-radius:.6rem;
+  overflow:hidden;
+  border:1px solid rgba(232,199,102,.32);
+  background:#14100c;
+  box-shadow:0 8px 18px rgba(0,0,0,.35);
+}
+.fondo-cartas img{
+  width:100%;height:100%;
+  object-fit:cover;
+  filter:sepia(.32) contrast(1.04) brightness(.72);
+}
+.fondo-cartas figcaption{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  padding:.35rem .45rem .28rem;
+  background:linear-gradient(180deg,transparent,rgba(15,12,9,.88));
+  color:#f3e6c2;
+  font-family:"Cinzel",serif;
+  font-size:.54rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  text-align:left;
+}
+@keyframes deslizarCartas{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+.hero.tiene-fondo-cartas .hero-fondo{opacity:.22}
+.hero.tiene-fondo-cartas .hero-velo{
+  background:linear-gradient(180deg,rgba(24,19,14,.32) 0%,rgba(24,19,14,.8) 62%,#25201a 100%);
+}
+.hero.tiene-fondo-cartas > .hero-contenido{position:relative;z-index:2}
+
+.cabecera-experiencia{position:relative;overflow:hidden}
+.cabecera-experiencia::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(24,19,14,.42) 0%,rgba(24,19,14,.66) 60%,rgba(24,19,14,.82) 100%);
+}
+.cabecera-experiencia > .contenedor{position:relative;z-index:2}
+.cabecera-experiencia .fondo-cartas{opacity:.4}
+
+@media(max-width:720px){
+  .fondo-cartas-fila:nth-child(n+3){display:none}
+  .fondo-cartas figure{width:138px;height:90px}
+  .fondo-cartas figcaption{display:none}
+  .fondo-cartas{gap:.55rem}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .fondo-cartas-pista{animation:none}
+}

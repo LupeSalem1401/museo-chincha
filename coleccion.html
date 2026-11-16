@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo digital — HA Chincha Milenaria</title>
+<meta name="description" content="Catálogo de piezas, registros, mapas e ilustraciones del proyecto Chincha Milenaria, con filtros y fichas documentales.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/experiencias.css">
+</head>
+<body>
+<div class="cinta-museo">✦ HA · Catálogo digital · Registros, mapas e ilustraciones ✦</div>
+<nav class="nav-piedra" aria-label="Navegación principal"><div class="nav-inner">
+<a class="logo" href="index.html"><img class="logo-img" src="img/logo-ha.png" alt="Logo HA"><span><strong>HA · CHINCHA MILENARIA</strong><span>Atlas del Valle</span></span></a>
+<button class="btn-hamburguesa" type="button">☰</button>
+<div class="menu">
+<a href="index.html">Índice</a><a href="cultura-paracas.html">Paracas</a><a href="cultura-topara.html">Topará</a><a href="cultura-nazca.html">Nazca</a><a href="cultura-chincha.html">Chincha ★</a><a href="cultura-inca.html">Inca</a><a href="mirador.html">Mirador</a><a href="talleres.html">Talleres</a><a href="tienda.html">Tienda</a><a href="cuento.html">Cuento</a><a href="donaciones.html" style="border:2px solid var(--oro)">♥ Apoyar</a>
+</div>
+</div></nav>
+
+<header class="cabecera-experiencia">
+<div class="contenedor">
+<nav class="migas" aria-label="Ruta de navegación"><a href="index.html">Índice</a> · Catálogo</nav>
+<h1>Catálogo digital</h1>
+<p>Una selección de piezas, registros del proyecto y recursos gráficos. Cada ficha indica si se trata de una fotografía, una ilustración o un mapa, y no se atribuye autenticidad arqueológica a los recursos educativos.</p>
+<div class="hero-botones" style="justify-content:center">
+<a class="btn btn-oro" href="#catalogo">Explorar fichas</a>
+<a class="btn btn-piedra" href="linea-tiempo.html">Línea de tiempo</a>
+<a class="btn btn-piedra" href="juego.html">Pon a prueba lo aprendido</a>
+</div>
+</div>
+</header>
+
+<main id="contenido-principal" class="contenedor seccion">
+<section aria-labelledby="titulo-catalogo">
+<span class="etiqueta">Colección educativa</span>
+<h2 id="titulo-catalogo" class="titulo-grande" style="font-size:clamp(1.9rem,4.5vw,3rem)">Piezas y recursos documentados</h2>
+<div class="aviso pendiente" role="note"><span aria-hidden="true">ⓘ</span><div><strong>Condición de las imágenes.</strong> Algunas imágenes son ilustraciones o mapas elaborados para el sitio. No todas corresponden a piezas arqueológicas auténticas ni a fotografías de museo. La ficha indica el tipo de recurso.</div></div>
+
+<form class="controles-catalogo" role="search" onsubmit="return false">
+<div class="campo-buscador">
+<label for="catalogo-buscar">Buscar por nombre, material, cultura o descripción</label>
+<input id="catalogo-buscar" type="search" placeholder="Ej.: mullu, textil, La Centinela…" autocomplete="off">
+</div>
+<div class="filtros">
+<div class="filtro-grupo"><label for="catalogo-cultura">Cultura</label><select id="catalogo-cultura"></select></div>
+<div class="filtro-grupo"><label for="catalogo-categoria">Categoría</label><select id="catalogo-categoria"></select></div>
+<div class="filtro-grupo"><label for="catalogo-tipo">Tipo de recurso</label>
+<select id="catalogo-tipo">
+<option value="">Todos los tipos</option>
+<option value="registro">Registro del proyecto</option>
+<option value="ilustracion">Ilustración</option>
+<option value="mapa">Mapa</option>
+<option value="reconstruccion">Reconstrucción</option>
+</select></div>
+</div>
+<p id="catalogo-resumen" class="resumen-resultados" role="status" aria-live="polite"></p>
+</form>
+
+<div id="catalogo" class="catalogo-grid"></div>
+<nav id="catalogo-paginacion" class="paginacion" aria-label="Paginación del catálogo"></nav>
+</section>
+
+<section class="seccion" aria-labelledby="catalogo-nota">
+<div class="divisor">❖ ❖ ❖</div>
+<div class="panel-lateral-caja" style="max-width:850px;margin:0 auto">
+<span class="etiqueta">Uso responsable</span>
+<h2 id="catalogo-nota">Sobre la colección</h2>
+<p>Este catálogo reúne contenidos publicados en las salas y registros del proyecto. No sustituye un inventario arqueológico ni certifica procedencia, autenticidad o estado de conservación de una pieza.</p>
+<p>Si detectas un error, una atribución dudosa o una imagen mal identificada, utiliza el <a href="libro-visitas.html">libro de visitas</a> para avisar al equipo.</p>
+<div class="acciones"><a class="btn btn-oro" href="index.html#salas">Ver las salas del valle</a><a class="btn btn-piedra" href="donaciones.html#recompensas">Apoyo y recompensas</a></div>
+</div>
+</section>
+</main>
+
+<dialog id="dialogo-pieza" class="dialogo-pieza" aria-label="Ficha de la pieza"></dialog>
+
+<footer><div class="footer-grid"><div><h3 style="color:var(--oro-claro)">HA · Catálogo</h3><p>Chincha Milenaria · <a href="index.html">Índice</a> · <a href="talleres.html">Talleres</a></p></div><div><h4 style="color:var(--oro-claro)">Salas</h4><p><a href="cultura-paracas.html">Paracas</a><br><a href="cultura-topara.html">Topará</a><br><a href="cultura-nazca.html">Nazca</a><br><a href="cultura-chincha.html">Chincha</a><br><a href="cultura-inca.html">Inca</a></p></div><div><h4 style="color:var(--oro-claro)">Experiencias</h4><p><a href="linea-tiempo.html">Línea de tiempo</a><br><a href="mapa.html">Mapa</a><br><a href="juego.html">Juego</a><br><a href="libro-visitas.html">Opiniones</a></p></div></div><div class="footer-base">© <span id="anio">2026</span> HA Chincha Milenaria · Catálogo educativo</div></footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/main.js"></script>
+<script src="js/interactivo.js"></script>
+<script src="js/experiencias.js"></script>
+</body>
+</html>

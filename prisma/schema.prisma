@@ -1,0 +1,208 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum EstadoOpinion {
+  PENDIENTE
+  APROBADA
+  RECHAZADA
+}
+
+enum EstadoReserva {
+  PENDIENTE
+  CONFIRMADA
+  CANCELADA
+}
+
+enum EstadoPedido {
+  PENDIENTE
+  CONFIRMADO
+  CANCELADO
+}
+
+enum EstadoColaboracion {
+  NUEVA
+  ATENDIDA
+}
+
+enum Dificultad {
+  FACIL
+  MEDIA
+  DIFICIL
+}
+
+model Admin {
+  id           String   @id @default(cuid())
+  nombre       String
+  email        String   @unique
+  passwordHash String
+  activo       Boolean  @default(true)
+  creadoEn     DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+}
+
+model Opinion {
+  id         String        @id @default(cuid())
+  nombre     String?
+  email      String?
+  comentario String
+  valoracion Int?
+  estado     EstadoOpinion @default(PENDIENTE)
+  creadaEn   DateTime      @default(now())
+  moderadaEn DateTime?
+
+  @@index([estado, creadaEn])
+}
+
+model Taller {
+  id          String    @id
+  nombre      String
+  descripcion String
+  duracion    String?
+  fecha       DateTime?
+  horario     String?
+  precio      Decimal?  @db.Decimal(10, 2)
+  moneda      String    @default("S/")
+  capacidad   Int?
+  estado      String
+  lugar       String
+  fuente      String
+  nota        String
+  activo      Boolean   @default(true)
+  creadoEn    DateTime  @default(now())
+  reservas    Reserva[]
+}
+
+model Reserva {
+  id        String        @id @default(cuid())
+  codigo    String        @unique
+  tallerId  String
+  taller    Taller        @relation(fields: [tallerId], references: [id], onDelete: Restrict)
+  nombre    String
+  email     String
+  telefono  String
+  cantidad  Int           @default(1)
+  notas     String?
+  estado    EstadoReserva @default(PENDIENTE)
+  creadaEn  DateTime      @default(now())
+
+  @@index([estado, creadaEn])
+  @@index([tallerId])
+}
+
+model Producto {
+  id          String       @id
+  nombre      String
+  categoria   String
+  descripcion String
+  precio      Decimal?     @db.Decimal(10, 2)
+  disponible  Boolean?
+  nota        String?
+  activo      Boolean      @default(true)
+  creadoEn    DateTime     @default(now())
+  pedidoItems PedidoItem[]
+}
+
+model Pedido {
+  id       String       @id @default(cuid())
+  codigo   String       @unique
+  nombre   String
+  email    String
+  telefono String
+  notas    String?
+  estado   EstadoPedido @default(PENDIENTE)
+  creadoEn DateTime     @default(now())
+  items    PedidoItem[]
+
+  @@index([estado, creadoEn])
+}
+
+model PedidoItem {
+  id             String   @id @default(cuid())
+  pedidoId       String
+  pedido         Pedido   @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  productoId     String
+  producto       Producto @relation(fields: [productoId], references: [id], onDelete: Restrict)
+  cantidad       Int
+  precioUnitario Decimal? @db.Decimal(10, 2)
+
+  @@unique([pedidoId, productoId])
+  @@index([productoId])
+}
+
+model Proyecto {
+  id            String         @id
+  nombre        String
+  descripcion   String
+  activo        Boolean        @default(true)
+  creadoEn      DateTime       @default(now())
+  colaboraciones Colaboracion[]
+}
+
+model Colaboracion {
+  id         String              @id @default(cuid())
+  proyectoId String
+  proyecto   Proyecto            @relation(fields: [proyectoId], references: [id], onDelete: Restrict)
+  nombre     String
+  email      String
+  mensaje    String
+  estado     EstadoColaboracion @default(NUEVA)
+  creadaEn   DateTime            @default(now())
+
+  @@index([estado, creadaEn])
+  @@index([proyectoId])
+}
+
+model Pregunta {
+  id         String          @id
+  enunciado  String
+  dificultad Dificultad
+  cultura    String
+  explicacion String
+  activa     Boolean         @default(true)
+  creadaEn   DateTime        @default(now())
+  opciones   Opcion[]
+  respuestas IntentoRespuesta[]
+
+  @@index([activa, cultura, dificultad])
+}
+
+model Opcion {
+  id         String          @id
+  preguntaId String
+  pregunta   Pregunta        @relation(fields: [preguntaId], references: [id], onDelete: Cascade)
+  texto      String
+  esCorrecta Boolean         @default(false)
+  orden      Int
+  respuestas IntentoRespuesta[]
+
+  @@index([preguntaId, orden])
+}
+
+model Intento {
+  id        String             @id @default(cuid())
+  puntaje   Int
+  total     Int
+  creadoEn  DateTime           @default(now())
+  respuestas IntentoRespuesta[]
+}
+
+model IntentoRespuesta {
+  id         String   @id @default(cuid())
+  intentoId  String
+  intento    Intento  @relation(fields: [intentoId], references: [id], onDelete: Cascade)
+  preguntaId String
+  pregunta   Pregunta @relation(fields: [preguntaId], references: [id], onDelete: Restrict)
+  opcionId   String
+  opcion     Opcion   @relation(fields: [opcionId], references: [id], onDelete: Restrict)
+  correcta   Boolean
+
+  @@index([intentoId])
+  @@index([preguntaId])
+  @@index([opcionId])
+}

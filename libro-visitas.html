@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Libro de visitas — HA Chincha Milenaria</title>
+<meta name="description" content="Comparte tu experiencia con el museo. Las opiniones se publican únicamente después de la moderación del equipo.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/experiencias.css">
+</head>
+<body>
+<div class="cinta-museo">✦ HA · Libro de visitas · Opiniones moderadas ✦</div>
+<nav class="nav-piedra" aria-label="Navegación principal"><div class="nav-inner">
+<a class="logo" href="index.html"><img class="logo-img" src="img/logo-ha.png" alt="Logo HA"><span><strong>HA · CHINCHA MILENARIA</strong><span>Atlas del Valle</span></span></a>
+<button class="btn-hamburguesa" type="button">☰</button>
+<div class="menu">
+<a href="index.html">Índice</a><a href="cultura-paracas.html">Paracas</a><a href="cultura-topara.html">Topará</a><a href="cultura-nazca.html">Nazca</a><a href="cultura-chincha.html">Chincha ★</a><a href="cultura-inca.html">Inca</a><a href="mirador.html">Mirador</a><a href="talleres.html">Talleres</a><a href="tienda.html">Tienda</a><a href="cuento.html">Cuento</a><a href="donaciones.html" style="border:2px solid var(--oro)">♥ Apoyar</a>
+</div>
+</div></nav>
+
+<header class="cabecera-experiencia">
+<div class="contenedor">
+<nav class="migas" aria-label="Ruta de navegación"><a href="index.html">Índice</a> · Libro de visitas</nav>
+<h1>Tu voz en el museo</h1>
+<p>Cuéntanos qué te pareció el recorrido, qué aprendiste o qué información te gustaría encontrar. Los comentarios se revisan antes de publicarse para evitar spam, datos personales y contenidos ofensivos.</p>
+</div>
+</header>
+
+<main id="contenido-principal" class="contenedor seccion">
+<div class="layout-dos">
+<section aria-labelledby="titulo-opinar">
+<span class="etiqueta">Participa</span>
+<h2 id="titulo-opinar" class="titulo-grande" style="font-size:clamp(1.8rem,4vw,2.5rem)">Deja una opinión</h2>
+<div id="opiniones-aviso"></div>
+<form id="form-opinion" class="formulario" novalidate>
+<div class="campo">
+<label for="opinion-nombre">Nombre o seudónimo <span class="opcional">(opcional)</span></label>
+<input id="opinion-nombre" name="nombre" type="text" maxlength="80" autocomplete="name" placeholder="Visitante">
+</div>
+<div class="campo">
+<label for="opinion-email">Correo electrónico <span class="opcional">(opcional, no se publica)</span></label>
+<input id="opinion-email" name="email" type="email" maxlength="160" autocomplete="email" placeholder="tucorreo@ejemplo.com">
+</div>
+<div class="campo">
+<label for="opinion-valoracion">Valoración</label>
+<select id="opinion-valoracion" name="valoracion">
+<option value="">Sin valoración</option>
+<option value="5">★★★★★ Excelente</option>
+<option value="4">★★★★ Muy bueno</option>
+<option value="3">★★★ Bueno</option>
+<option value="2">★★ Regular</option>
+<option value="1">★ Necesita mejorar</option>
+</select>
+</div>
+<div class="campo">
+<label for="opinion-comentario">Comentario</label>
+<textarea id="opinion-comentario" name="comentario" rows="5" maxlength="800" required placeholder="¿Qué te pareció el recorrido? ¿Qué mejorarías?"></textarea>
+</div>
+<div style="position:absolute;left:-9999px" aria-hidden="true">
+<label for="opinion-sitio-web">No completar</label>
+<input id="opinion-sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
+</div>
+<button type="submit" class="btn btn-oro">Enviar opinión para moderación</button>
+<p class="fuente">No publiques datos sensibles. El correo solo se usa para contacto del equipo y no se muestra en la opinión.</p>
+</form>
+</section>
+
+<section aria-labelledby="titulo-opiniones">
+<span class="etiqueta">Comunidad</span>
+<h2 id="titulo-opiniones" class="titulo-grande" style="font-size:clamp(1.8rem,4vw,2.5rem)">Opiniones aprobadas</h2>
+<div id="opiniones-aprobadas" class="timeline" aria-live="polite"></div>
+<div class="aviso pendiente" role="note">
+<span aria-hidden="true">ⓘ</span>
+<div><strong>Moderación.</strong> En modo local, el formulario valida los datos pero no los envía ni los guarda. La lista solo muestra comentarios aprobados cuando la API del museo está configurada.</div>
+</div>
+</section>
+</div>
+
+<section class="seccion" aria-labelledby="otras-opiniones">
+<div class="divisor">❖ ❖ ❖</div>
+<h2 id="otras-opiniones" class="titulo-grande" style="font-size:clamp(1.7rem,4vw,2.4rem)">También puedes colaborar</h2>
+<div class="grid-experiencias">
+<a class="tarjeta-experiencia" href="donaciones.html#recompensas"><span class="icono-exp" aria-hidden="true">♥</span><h3>Apoyo y recompensas</h3><p>Conoce las recompensas por apoyar el proyecto.</p><span class="flecha">Ver recompensas →</span></a>
+<a class="tarjeta-experiencia" href="talleres.html"><span class="icono-exp" aria-hidden="true">🏺</span><h3>Talleres</h3><p>Recorre la cronología de talleres y proyectos del equipo.</p><span class="flecha">Ver talleres →</span></a>
+<a class="tarjeta-experiencia" href="index.html"><span class="icono-exp" aria-hidden="true">🏛️</span><h3>Volver al museo</h3><p>Recorre las cinco salas y los contenidos principales.</p><span class="flecha">Inicio →</span></a>
+</div>
+</section>
+</main>
+
+<footer><div class="footer-grid"><div><h3 style="color:var(--oro-claro)">HA · Libro de visitas</h3><p>Chincha Milenaria · <a href="index.html">Índice</a> · <a href="talleres.html">Talleres</a></p></div><div><h4 style="color:var(--oro-claro)">Salas</h4><p><a href="cultura-paracas.html">Paracas</a><br><a href="cultura-topara.html">Topará</a><br><a href="cultura-nazca.html">Nazca</a><br><a href="cultura-chincha.html">Chincha</a><br><a href="cultura-inca.html">Inca</a></p></div><div><h4 style="color:var(--oro-claro)">Experiencias</h4><p><a href="linea-tiempo.html">Línea de tiempo</a><br><a href="mapa.html">Mapa</a><br><a href="coleccion.html">Catálogo</a><br><a href="juego.html">Juego</a></p></div></div><div class="footer-base">© <span id="anio">2026</span> HA Chincha Milenaria · Opiniones moderadas</div></footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/main.js"></script>
+<script src="js/interactivo.js"></script>
+<script src="js/experiencias.js"></script>
+</body>
+</html>

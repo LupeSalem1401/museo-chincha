@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Cuánto sabes de Chincha? — HA Chincha Milenaria</title>
+<meta name="description" content="Cuestionario educativo sobre Paracas, Topará, Nazca, Chincha e Inca, con retroalimentación inmediata y explicación de cada respuesta.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/experiencias.css">
+</head>
+<body>
+<div class="cinta-museo">✦ HA · Cuestionario · Aprende y comprueba lo aprendido ✦</div>
+<nav class="nav-piedra" aria-label="Navegación principal"><div class="nav-inner">
+<a class="logo" href="index.html"><img class="logo-img" src="img/logo-ha.png" alt="Logo HA"><span><strong>HA · CHINCHA MILENARIA</strong><span>Atlas del Valle</span></span></a>
+<button class="btn-hamburguesa" type="button">☰</button>
+<div class="menu">
+<a href="index.html">Índice</a><a href="cultura-paracas.html">Paracas</a><a href="cultura-topara.html">Topará</a><a href="cultura-nazca.html">Nazca</a><a href="cultura-chincha.html">Chincha ★</a><a href="cultura-inca.html">Inca</a><a href="mirador.html">Mirador</a><a href="talleres.html">Talleres</a><a href="tienda.html">Tienda</a><a href="cuento.html">Cuento</a><a href="donaciones.html" style="border:2px solid var(--oro)">♥ Apoyar</a>
+</div>
+</div></nav>
+
+<header class="cabecera-experiencia">
+<div class="contenedor">
+<nav class="migas" aria-label="Ruta de navegación"><a href="index.html">Índice</a> · Juego</nav>
+<h1>¿Cuánto sabes de Chincha?</h1>
+<p>Diez preguntas, explicación después de cada respuesta y puntuación final. En modo local el intento no se guarda en un servidor; si la API del museo está activa, el progreso se registra de forma anónima.</p>
+<div class="hero-botones" style="justify-content:center">
+<a class="btn btn-oro" href="#quiz">Comenzar</a>
+<a class="btn btn-piedra" href="linea-tiempo.html">Repasar la cronología</a>
+</div>
+</div>
+</header>
+
+<main id="contenido-principal" class="contenedor seccion">
+<section id="quiz" class="quiz-caja" aria-labelledby="titulo-quiz">
+<span class="etiqueta">Cuestionario educativo</span>
+<h2 id="titulo-quiz" class="titulo-grande" style="font-size:clamp(1.8rem,4vw,2.7rem)">Pon a prueba tu recorrido</h2>
+
+<div id="quiz-intro">
+<p class="intro-seccion">Elige una cultura y una dificultad, o juega con todas las preguntas disponibles. La selección de cada partida es aleatoria y no repite contenidos fuera del proyecto.</p>
+<div class="filtros" style="margin-top:1rem">
+<div class="filtro-grupo"><label for="quiz-cultura">Cultura</label><select id="quiz-cultura"></select></div>
+<div class="filtro-grupo"><label for="quiz-dificultad">Dificultad</label>
+<select id="quiz-dificultad">
+<option value="">Todas las dificultades</option>
+<option value="facil">Fácil</option>
+<option value="media">Media</option>
+<option value="dificil">Difícil</option>
+</select></div>
+</div>
+<div class="acciones"><button type="button" class="btn btn-oro" id="quiz-comenzar">Comenzar cuestionario →</button></div>
+<div class="aviso pendiente" role="note" style="margin-top:1rem"><span aria-hidden="true">ⓘ</span><div><strong>Modo local.</strong> Si no hay una API configurada, las respuestas se corrigen en tu navegador y no se envía nada. No se muestran resultados como si estuvieran guardados en el servidor.</div></div>
+</div>
+
+<div id="quiz-juego" hidden>
+<div class="quiz-barra">
+<div id="quiz-progreso"></div>
+<p id="quiz-meta" class="fuente" aria-live="polite"></p>
+</div>
+<h3 id="quiz-pregunta"></h3>
+<div id="quiz-opciones" class="quiz-opciones" role="group" aria-labelledby="quiz-pregunta"></div>
+<div id="quiz-feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+<div class="acciones"><button type="button" class="btn btn-oro" id="quiz-siguiente" hidden>Siguiente pregunta →</button></div>
+</div>
+
+<div id="quiz-resultado" aria-live="polite" hidden></div>
+</section>
+
+<section class="seccion" aria-labelledby="quiz-recursos">
+<div class="divisor">❖ ❖ ❖</div>
+<h2 id="quiz-recursos" class="titulo-grande" style="font-size:clamp(1.7rem,4vw,2.4rem)">Si quieres repasar</h2>
+<div class="grid-experiencias">
+<a class="tarjeta-experiencia" href="cuento.html"><span class="icono-exp" aria-hidden="true">📖</span><h3>Cuento de Maiti</h3><p>Seis escenas y preguntas de comprensión lectora.</p><span class="flecha">Leer →</span></a>
+<a class="tarjeta-experiencia" href="coleccion.html"><span class="icono-exp" aria-hidden="true">🏺</span><h3>Catálogo</h3><p>Piezas y recursos con información documental.</p><span class="flecha">Ver →</span></a>
+</div>
+</section>
+</main>
+
+<footer><div class="footer-grid"><div><h3 style="color:var(--oro-claro)">HA · Juego</h3><p>Chincha Milenaria · <a href="index.html">Índice</a> · <a href="talleres.html">Talleres</a></p></div><div><h4 style="color:var(--oro-claro)">Salas</h4><p><a href="cultura-paracas.html">Paracas</a><br><a href="cultura-topara.html">Topará</a><br><a href="cultura-nazca.html">Nazca</a><br><a href="cultura-chincha.html">Chincha</a><br><a href="cultura-inca.html">Inca</a></p></div><div><h4 style="color:var(--oro-claro)">Experiencias</h4><p><a href="linea-tiempo.html">Línea de tiempo</a><br><a href="mapa.html">Mapa</a><br><a href="coleccion.html">Catálogo</a><br><a href="libro-visitas.html">Opiniones</a></p></div></div><div class="footer-base">© <span id="anio">2026</span> HA Chincha Milenaria · Cuestionario educativo</div></footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/main.js"></script>
+<script src="js/interactivo.js"></script>
+<script src="js/experiencias.js"></script>
+</body>
+</html>

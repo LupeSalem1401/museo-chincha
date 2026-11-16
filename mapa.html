@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa arqueológico del valle — HA Chincha Milenaria</title>
+<meta name="description" content="Mapa y fichas de sitios del valle de Chincha. La Centinela incluye una coordenada verificada; los demás sitios se describen sin puntos imprecisos.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/experiencias.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+<div class="cinta-museo">✦ HA · Mapa arqueológico · Solo coordenadas verificadas ✦</div>
+<nav class="nav-piedra" aria-label="Navegación principal"><div class="nav-inner">
+<a class="logo" href="index.html"><img class="logo-img" src="img/logo-ha.png" alt="Logo HA"><span><strong>HA · CHINCHA MILENARIA</strong><span>Atlas del Valle</span></span></a>
+<button class="btn-hamburguesa" type="button">☰</button>
+<div class="menu">
+<a href="index.html">Índice</a><a href="cultura-paracas.html">Paracas</a><a href="cultura-topara.html">Topará</a><a href="cultura-nazca.html">Nazca</a><a href="cultura-chincha.html">Chincha ★</a><a href="cultura-inca.html">Inca</a><a href="mirador.html">Mirador</a><a href="talleres.html">Talleres</a><a href="tienda.html">Tienda</a><a href="cuento.html">Cuento</a><a href="donaciones.html" style="border:2px solid var(--oro)">♥ Apoyar</a>
+</div>
+</div></nav>
+
+<header class="cabecera-experiencia">
+<div class="contenedor">
+<nav class="migas" aria-label="Ruta de navegación"><a href="index.html">Índice</a> · Mapa</nav>
+<h1>El territorio del valle</h1>
+<p>Consulta los sitios mencionados en las salas y su relación con el paisaje. No se colocan marcadores aproximados: solo se dibuja una ubicación cuando existe una coordenada verificada.</p>
+<div class="hero-botones" style="justify-content:center">
+<a class="btn btn-oro" href="#mapa-museo">Ver mapa</a>
+<a class="btn btn-piedra" href="linea-tiempo.html">Línea de tiempo</a>
+</div>
+</div>
+</header>
+
+<main id="contenido-principal" class="contenedor seccion">
+<section aria-labelledby="titulo-mapa">
+<span class="etiqueta">Geografía cultural</span>
+<h2 id="titulo-mapa" class="titulo-grande" style="font-size:clamp(1.9rem,4.5vw,3rem)">Sitios y paisajes del valle</h2>
+<div class="aviso pendiente" role="note" style="margin-bottom:1rem"><span aria-hidden="true">ⓘ</span><div><strong>Precisión del mapa.</strong> La Centinela utiliza la coordenada de OpenStreetMap (way 156689352). Los demás sitios no tienen un punto exacto verificado en este proyecto; se muestran como fichas con enlace de búsqueda externa, sin marcador.</div></div>
+
+<div class="mapa-layout">
+<div id="mapa-museo" role="application" aria-label="Mapa de sitios arqueológicos del valle de Chincha"></div>
+<aside class="mapa-panel" aria-labelledby="lista-sitios-titulo">
+<h2 id="lista-sitios-titulo" style="font-size:1.4rem">Sitios del proyecto</h2>
+<p class="fuente">Selecciona un sitio para leer su ficha.</p>
+<ul id="lista-sitios" class="lista-sitios"></ul>
+</aside>
+</div>
+
+<article id="ficha-sitio" class="ficha-sitio" aria-live="polite"></article>
+
+<div class="aviso pendiente" role="note"><span aria-hidden="true">!</span><div><strong>Antes de visitar.</strong> Verifica accesos, horarios y condiciones con las autoridades locales. No ingreses a áreas restringidas ni retires materiales del patrimonio. Este mapa es educativo y no reemplaza la señalización oficial.</div></div>
+</section>
+
+<section class="seccion" aria-labelledby="mas-mapa">
+<div class="divisor">❖ ❖ ❖</div>
+<h2 id="mas-mapa" class="titulo-grande" style="font-size:clamp(1.7rem,4vw,2.4rem)">Amplía la información</h2>
+<div class="grid-experiencias">
+<a class="tarjeta-experiencia" href="cultura-chincha.html"><span class="icono-exp" aria-hidden="true">★</span><h3>Sala Chincha</h3><p>La Centinela, el Señorío de Chincha y su red de intercambio.</p><span class="flecha">Entrar →</span></a>
+<a class="tarjeta-experiencia" href="mirador.html"><span class="icono-exp" aria-hidden="true">🌅</span><h3>Mirador El Centinela</h3><p>Información del punto de observación y recomendaciones de visita.</p><span class="flecha">Ver →</span></a>
+</div>
+</section>
+</main>
+
+<footer><div class="footer-grid"><div><h3 style="color:var(--oro-claro)">HA · Mapa</h3><p>Chincha Milenaria · <a href="index.html">Índice</a> · <a href="talleres.html">Talleres</a></p></div><div><h4 style="color:var(--oro-claro)">Salas</h4><p><a href="cultura-paracas.html">Paracas</a><br><a href="cultura-topara.html">Topará</a><br><a href="cultura-nazca.html">Nazca</a><br><a href="cultura-chincha.html">Chincha</a><br><a href="cultura-inca.html">Inca</a></p></div><div><h4 style="color:var(--oro-claro)">Experiencias</h4><p><a href="linea-tiempo.html">Línea de tiempo</a><br><a href="coleccion.html">Catálogo</a><br><a href="juego.html">Juego</a><br><a href="libro-visitas.html">Opiniones</a></p></div></div><div class="footer-base">© <span id="anio">2026</span> HA Chincha Milenaria · Datos © OpenStreetMap</div></footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/main.js"></script>
+<script src="js/interactivo.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/experiencias.js"></script>
+</body>
+</html>

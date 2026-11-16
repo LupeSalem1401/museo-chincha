@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explorador de culturas y contenidos — HA Chincha Milenaria</title>
+<meta name="description" content="Busca y filtra las culturas Paracas, Topará, Nazca, Chincha e Inca, sus sitios, piezas y acontecimientos del valle de Chincha.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/experiencias.css">
+</head>
+<body>
+<div class="cinta-museo">✦ HA · Explorador del valle · Contenido revisado ✦</div>
+<nav class="nav-piedra" aria-label="Navegación principal"><div class="nav-inner">
+<a class="logo" href="index.html"><img class="logo-img" src="img/logo-ha.png" alt="Logo HA"><span><strong>HA · CHINCHA MILENARIA</strong><span>Atlas del Valle</span></span></a>
+<button class="btn-hamburguesa" type="button">☰</button>
+<div class="menu">
+<a href="index.html">Índice</a><a href="cultura-paracas.html">Paracas</a><a href="cultura-topara.html">Topará</a><a href="cultura-nazca.html">Nazca</a><a href="cultura-chincha.html">Chincha ★</a><a href="cultura-inca.html">Inca</a><a href="mirador.html">Mirador</a><a href="talleres.html">Talleres</a><a href="tienda.html">Tienda</a><a href="cuento.html">Cuento</a><a href="explorar.html" class="activo" data-experiencia>Explorar</a><a href="donaciones.html" style="border:2px solid var(--oro)">♥ Apoyar</a>
+</div>
+</div></nav>
+
+<header class="cabecera-experiencia">
+<div class="contenedor">
+<nav class="migas" aria-label="Ruta de navegación"><a href="index.html">Índice</a> · Explorador</nav>
+<h1>Explora el valle de Chincha</h1>
+<p>Busca por palabra, cultura, período, categoría o tipo de contenido. Las fichas reúnen lo publicado en las cinco salas y distinguen mapas, ilustraciones y registros del proyecto.</p>
+<div class="hero-botones" style="justify-content:center">
+<a class="btn btn-oro" href="linea-tiempo.html">Línea de tiempo</a>
+<a class="btn btn-piedra" href="mapa.html">Mapa arqueológico</a>
+<a class="btn btn-piedra" href="coleccion.html">Catálogo</a>
+<a class="btn btn-piedra" href="juego.html">Juego</a>
+</div>
+</div>
+</header>
+
+<main id="contenido-principal" class="contenedor seccion" style="padding-top:1.5rem">
+<section id="explorador" aria-labelledby="titulo-buscador">
+<span class="etiqueta">Buscador general</span>
+<h2 id="titulo-buscador" class="titulo-grande" style="font-size:clamp(1.8rem,4vw,2.6rem)">Encuentra un tema, sitio o pieza</h2>
+<form class="panel-buscador" role="search" onsubmit="return false">
+<div class="buscador-fila">
+<div class="campo-buscador">
+<label for="buscador-general">Buscar en culturas, acontecimientos, sitios y piezas</label>
+<input id="buscador-general" type="search" placeholder="Ej.: La Centinela, mullu, textiles, Topará…" autocomplete="off">
+</div>
+</div>
+<div class="filtros">
+<div class="filtro-grupo"><label for="filtro-cultura">Cultura</label><select id="filtro-cultura"></select></div>
+<div class="filtro-grupo"><label for="filtro-periodo">Período</label><select id="filtro-periodo"></select></div>
+<div class="filtro-grupo"><label for="filtro-categoria">Categoría</label><select id="filtro-categoria"></select></div>
+<div class="filtro-grupo"><label for="filtro-tipo">Tipo de contenido</label>
+<select id="filtro-tipo">
+<option value="">Todo el contenido</option>
+<option value="cultura">Culturas</option>
+<option value="evento">Acontecimientos</option>
+<option value="pieza">Piezas y recursos</option>
+<option value="sitio">Sitios</option>
+</select></div>
+</div>
+<p id="resumen-resultados" class="resumen-resultados" role="status" aria-live="polite"></p>
+</form>
+
+<div class="layout-explorador">
+<div id="lista-culturas" class="lista-culturas" aria-label="Seleccionar cultura"></div>
+<article id="detalle-cultura" class="detalle-cultura" aria-live="polite"></article>
+</div>
+
+<h3 style="margin-top:3rem">Resultados del buscador</h3>
+<div id="resultados-busqueda" class="catalogo-grid"></div>
+</section>
+
+<section class="seccion" aria-labelledby="otras-experiencias">
+<div class="divisor">❖ ❖ ❖</div>
+<span class="etiqueta">Sigue aprendiendo</span>
+<h2 id="otras-experiencias" class="titulo-grande" style="font-size:clamp(1.8rem,4vw,2.6rem)">Otras formas de recorrer el museo</h2>
+<div class="grid-experiencias">
+<a class="tarjeta-experiencia" href="linea-tiempo.html"><span class="icono-exp" aria-hidden="true">⏳</span><h3>Línea de tiempo</h3><p>Selecciona períodos y descubre cómo se superponen Paracas, Topará, Nazca, Chincha e Inca.</p><span class="flecha">Abrir →</span></a>
+<a class="tarjeta-experiencia" href="mapa.html"><span class="icono-exp" aria-hidden="true">🗺️</span><h3>Mapa arqueológico</h3><p>La Centinela con coordenada verificada y fichas de Tambo de Mora, Huancor, el Mirador y más.</p><span class="flecha">Abrir →</span></a>
+<a class="tarjeta-experiencia" href="coleccion.html"><span class="icono-exp" aria-hidden="true">🏺</span><h3>Catálogo digital</h3><p>Piezas, mapas e ilustraciones con filtros, fichas y advertencias sobre su condición documental.</p><span class="flecha">Abrir →</span></a>
+<a class="tarjeta-experiencia" href="juego.html"><span class="icono-exp" aria-hidden="true">🎯</span><h3>¿Cuánto sabes de Chincha?</h3><p>Cuestionario con progreso, retroalimentación inmediata, explicación y puntuación final.</p><span class="flecha">Jugar →</span></a>
+<a class="tarjeta-experiencia" href="libro-visitas.html"><span class="icono-exp" aria-hidden="true">✍️</span><h3>Libro de visitas</h3><p>Comparte una opinión. Con la API activa queda pendiente de moderación; en modo local no se publica.</p><span class="flecha">Opinar →</span></a>
+<a class="tarjeta-experiencia" href="donaciones.html#recompensas"><span class="icono-exp" aria-hidden="true">♥</span><h3>Apoyo y recompensas</h3><p>Conoce las recompensas por apoyar el proyecto HA.</p><span class="flecha">Ver recompensas →</span></a>
+</div>
+</section>
+</main>
+
+<footer><div class="footer-grid"><div><h3 style="color:var(--oro-claro)">HA · Explorador</h3><p>Chincha Milenaria · <a href="index.html">Índice</a> · <a href="talleres.html">Talleres</a></p></div><div><h4 style="color:var(--oro-claro)">Salas</h4><p><a href="cultura-paracas.html">Paracas</a><br><a href="cultura-topara.html">Topará</a><br><a href="cultura-nazca.html">Nazca</a><br><a href="cultura-chincha.html">Chincha</a><br><a href="cultura-inca.html">Inca</a></p></div><div><h4 style="color:var(--oro-claro)">Experiencias</h4><p><a href="linea-tiempo.html">Línea de tiempo</a><br><a href="mapa.html">Mapa</a><br><a href="coleccion.html">Catálogo</a><br><a href="juego.html">Juego</a><br><a href="libro-visitas.html">Opiniones</a></p></div></div><div class="footer-base">© <span id="anio">2026</span> HA Chincha Milenaria · Explorador</div></footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/main.js"></script>
+<script src="js/interactivo.js"></script>
+<script src="js/experiencias.js"></script>
+</body>
+</html>
