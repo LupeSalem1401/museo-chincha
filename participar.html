@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Participar en los proyectos — HA Chincha Milenaria</title>
+<meta name="description" content="Envía tu consulta para participar como voluntario, tallerista, investigador o apoyo de difusión en los proyectos de HA Chincha Milenaria.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/experiencias.css">
+</head>
+<body>
+<div class="cinta-museo">✦ HA · Participar · Proyectos del valle ✦</div>
+<nav class="nav-piedra" aria-label="Navegación principal"><div class="nav-inner">
+<a class="logo" href="index.html"><img class="logo-img" src="img/logo-ha.png" alt="Logo HA"><span><strong>HA · CHINCHA MILENARIA</strong><span>Atlas del Valle</span></span></a>
+<button class="btn-hamburguesa" type="button">☰</button>
+<div class="menu">
+<a href="index.html">Índice</a><a href="cultura-paracas.html">Paracas</a><a href="cultura-topara.html">Topará</a><a href="cultura-nazca.html">Nazca</a><a href="cultura-chincha.html">Chincha ★</a><a href="cultura-inca.html">Inca</a><a href="mirador.html">Mirador</a><a href="talleres.html">Talleres</a><a href="tienda.html">Tienda</a><a href="cuento.html">Cuento</a><a href="participar.html" class="activo">Participar</a><a href="donaciones.html" style="border:2px solid var(--oro)">♥ Apoyar</a>
+</div>
+</div></nav>
+
+<header class="cabecera-experiencia">
+<div class="contenedor">
+<nav class="migas" aria-label="Ruta de navegación"><a href="index.html">Índice</a> · Participar</nav>
+<h1>Participa en los proyectos</h1>
+<p>Cuéntanos cómo te gustaría sumarte al trabajo del equipo: limpieza y cuidado de huacas, talleres, difusión, investigación o logística. Tu consulta queda registrada y el equipo se pondrá en contacto.</p>
+</div>
+</header>
+
+<main id="contenido-principal" class="contenedor seccion">
+<div class="layout-dos">
+<section aria-labelledby="titulo-participar">
+<span class="etiqueta">Consulta</span>
+<h2 id="titulo-participar" class="titulo-grande" style="font-size:clamp(1.8rem,4vw,2.5rem)">Quiero participar</h2>
+<form id="form-participacion" class="formulario" data-supabase="participaciones" novalidate>
+<div class="campo">
+<label for="par-nombre">Nombre completo</label>
+<input id="par-nombre" name="nombre" type="text" maxlength="120" autocomplete="name" required placeholder="Tu nombre">
+</div>
+<div class="campo">
+<label for="par-email">Correo electrónico</label>
+<input id="par-email" name="email" type="email" maxlength="160" autocomplete="email" required placeholder="tucorreo@ejemplo.com">
+</div>
+<div class="campo">
+<label for="par-telefono">Teléfono / WhatsApp <span class="opcional">(opcional)</span></label>
+<input id="par-telefono" name="telefono" type="tel" maxlength="30" autocomplete="tel" placeholder="+51 999 999 999">
+</div>
+<div class="campo">
+<label for="par-proyecto">Proyecto de interés</label>
+<select id="par-proyecto" name="proyecto" required>
+<option value="">Elige un proyecto</option>
+<option value="huancor">Jornada de limpieza de Huancor</option>
+<option value="mama-cocha">Mama Cocha: el mar como madre</option>
+<option value="identidad">Día de la Identidad Regional</option>
+<option value="ceramica">Taller de cerámica precolombina</option>
+<option value="moneda">Proyecto Moneda</option>
+<option value="otro">Otro proyecto</option>
+</select>
+</div>
+<div class="campo">
+<label for="par-rol">¿Cómo te gustaría participar?</label>
+<select id="par-rol" name="rol" required>
+<option value="">Elige una opción</option>
+<option value="voluntario">Voluntario/a</option>
+<option value="tallerista">Tallerista</option>
+<option value="investigador">Investigador/a</option>
+<option value="difusion">Difusión y comunicación</option>
+<option value="logistica">Logística y apoyo</option>
+<option value="otro">Otro</option>
+</select>
+</div>
+<div class="campo">
+<label for="par-disponibilidad">Disponibilidad <span class="opcional">(opcional)</span></label>
+<input id="par-disponibilidad" name="disponibilidad" type="text" maxlength="120" placeholder="Ej. fines de semana, tardes, fechas puntuales">
+</div>
+<div class="campo">
+<label for="par-mensaje">Mensaje</label>
+<textarea id="par-mensaje" name="mensaje" rows="5" maxlength="800" required placeholder="Cuéntanos tu experiencia, habilidades o cómo te gustaría colaborar."></textarea>
+</div>
+<div class="campo" style="display:flex;gap:.6rem;align-items:flex-start">
+<input id="par-terminos" name="acepta_terminos" type="checkbox" required style="width:auto;margin-top:.35rem">
+<label for="par-terminos" style="text-transform:none;letter-spacing:0;font-family:inherit;font-size:.95rem;margin:0">Acepto que el equipo use mis datos solo para contactarme sobre mi participación.</label>
+</div>
+<div style="position:absolute;left:-9999px" aria-hidden="true">
+<label for="par-sitio-web">No completar</label>
+<input id="par-sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
+</div>
+<button type="submit" class="btn btn-oro">Enviar consulta de participación</button>
+<p class="fuente">La consulta no confirma tu cupo. El equipo revisará tu mensaje y se pondrá en contacto. No publiques datos sensibles.</p>
+</form>
+</section>
+
+<section aria-labelledby="titulo-info">
+<span class="etiqueta">Cómo funciona</span>
+<h2 id="titulo-info" class="titulo-grande" style="font-size:clamp(1.8rem,4vw,2.5rem)">Del interés a la acción</h2>
+<div class="aviso info" role="note">
+<span aria-hidden="true">ⓘ</span>
+<div><strong>Registro en Supabase.</strong> Cuando el sitio tiene configuradas sus credenciales, tu consulta se guarda con estado <strong>nuevo</strong> y un código de seguimiento. Sin credenciales, el formulario funciona en modo local y te permite coordinar por WhatsApp.</div>
+</div>
+<ul style="margin-top:1rem;padding-left:1.2rem">
+<li style="margin-bottom:.7rem"><strong>Huancor.</strong> Faena comunitaria para limpiar y proteger la huaca.</li>
+<li style="margin-bottom:.7rem"><strong>Mama Cocha.</strong> Difusión del vínculo entre el mar y la identidad del valle.</li>
+<li style="margin-bottom:.7rem"><strong>Cerámica.</strong> Talleres de cerámica precolombina técnica Chincha.</li>
+<li style="margin-bottom:.7rem"><strong>Identidad y difusión.</strong> Jornadas en colegios y plazas con los carteles del proyecto.</li>
+</ul>
+<p style="margin-top:1.2rem">¿Prefieres apoyar con una donación? <a href="donaciones.html#formulario">Enviar consulta de donación →</a></p>
+</section>
+</div>
+</main>
+
+<footer><div class="footer-grid"><div><h3 style="color:var(--oro-claro)">HA · Participar</h3><p>Proyectos del valle de Chincha · <a href="index.html">Índice</a> · <a href="talleres.html">Talleres</a></p></div><div><h4 style="color:var(--oro-claro)">Salas</h4><p><a href="cultura-paracas.html">Paracas</a><br><a href="cultura-topara.html">Topará</a><br><a href="cultura-nazca.html">Nazca</a><br><a href="cultura-chincha.html">Chincha</a><br><a href="cultura-inca.html">Inca</a></p></div><div><h4 style="color:var(--oro-claro)">Experiencias</h4><p><a href="mirador.html">Mirador</a><br><a href="tienda.html">Tienda</a><br><a href="donaciones.html">Apoyar</a><br><a href="libro-visitas.html">Libro de visitas</a></p></div></div><div class="footer-base">© <span id="anio">2026</span> HA Chincha Milenaria · Participa</div></footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/main.js"></script>
+<script src="js/interactivo.js"></script>
+<script src="js/experiencias.js"></script>
+</body>
+</html>

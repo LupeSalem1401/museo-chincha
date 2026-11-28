@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ingresar — HA Chincha Milenaria</title>
+<meta name="description" content="Ingresa al museo HA Chincha Milenaria. Cualquier correo entra como cliente; el correo administrador accede al panel de gestión.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/experiencias.css">
+</head>
+<body>
+<div class="cinta-museo">✦ HA · Acceso · Clientes y administración ✦</div>
+<nav class="nav-piedra" aria-label="Navegación principal"><div class="nav-inner">
+<a class="logo" href="index.html"><img class="logo-img" src="img/logo-ha.png" alt="Logo HA"><span><strong>HA · CHINCHA MILENARIA</strong><span>Atlas del Valle</span></span></a>
+<button class="btn-hamburguesa" type="button">☰</button>
+<div class="menu">
+<a href="index.html">Índice</a><a href="cultura-chincha.html">Chincha ★</a><a href="talleres.html">Talleres</a><a href="tienda.html">Tienda</a><a href="participar.html">Participar</a><a href="donaciones.html">♥ Apoyar</a><a href="login.html" class="activo">Ingresar</a>
+</div>
+</div></nav>
+
+<header class="cabecera-experiencia">
+<div class="contenedor">
+<nav class="migas" aria-label="Ruta de navegación"><a href="index.html">Índice</a> · Ingresar</nav>
+<h1>Ingresa al museo</h1>
+<p>Usa tu correo para entrar. Cualquier correo válido obtiene el rol <strong>Cliente</strong>. El correo del equipo administrador accede al <strong>Panel de administración</strong>.</p>
+</div>
+</header>
+
+<main id="contenido-principal" class="contenedor seccion">
+<div class="auth-card">
+<div id="login-aviso" role="status" aria-live="polite"></div>
+
+<div id="login-sesion" hidden></div>
+
+<form id="form-login" class="formulario" novalidate>
+<div class="campo">
+<label for="login-nombre">Nombre</label>
+<input id="login-nombre" name="nombre" type="text" maxlength="120" autocomplete="name" required placeholder="Tu nombre">
+</div>
+<div class="campo">
+<label for="login-email">Correo electrónico</label>
+<input id="login-email" name="email" type="email" maxlength="160" autocomplete="email" required placeholder="tucorreo@ejemplo.com">
+</div>
+<button type="submit" class="btn btn-oro">Ingresar</button>
+<p class="fuente">No se solicita contraseña: este acceso es una demostración con sesión guardada en el navegador.</p>
+</form>
+
+<p class="nota-admin">Cualquier correo entra como <strong>Cliente</strong>.<br>Administrador: <code>2511130208@undc.edu.pe</code></p>
+</div>
+</main>
+
+<footer><div class="footer-base">© <span id="anio">2026</span> HA Chincha Milenaria · Acceso</div></footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/login.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

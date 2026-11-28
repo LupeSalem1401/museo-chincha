@@ -53,9 +53,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Formulario demo
+  // Formulario demo (los formularios conectados a Supabase llevan data-supabase)
   const form = document.querySelector('#form-donacion');
-  if (form) {
+  if (form && !form.dataset.supabase) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const msg = document.querySelector('#mensaje-gracias');

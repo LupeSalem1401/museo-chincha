@@ -577,3 +577,63 @@ figure.arte figcaption{ background:#2a2116; }
 @media(prefers-reduced-motion:reduce){
   .fondo-cartas-pista{animation:none}
 }
+
+/* ============================================================
+   SESIÓN / LOGIN / PANEL ADMIN
+   ============================================================ */
+.nav-usuario{
+  display:inline-flex;align-items:center;gap:.45rem;flex-wrap:wrap;
+  margin-left:.5rem;padding-left:.7rem;
+  border-left:1px solid rgba(201,162,39,.45);
+}
+.nav-usuario .usuario-nombre{
+  font-family:"Cinzel",serif;font-size:.72rem;letter-spacing:.08em;
+  color:var(--oro-claro);white-space:nowrap;
+}
+.nav-usuario a,.nav-usuario button{
+  font-family:"Cinzel",serif;font-size:.72rem;letter-spacing:.04em;
+  color:#f2e7c9;background:transparent;border:1px solid transparent;
+  padding:.35rem .55rem;border-radius:2px;cursor:pointer;text-decoration:none;
+}
+.nav-usuario a:hover,.nav-usuario button:hover{
+  background:rgba(201,162,39,.18);border-color:var(--oro);color:#fff;
+}
+.badge-rol{
+  font-family:"Cinzel",serif;font-size:.62rem;letter-spacing:.12em;
+  text-transform:uppercase;padding:.15rem .45rem;border-radius:20px;
+  border:1px solid currentColor;
+}
+.badge-rol.admin{color:#ffd9a8;background:rgba(156,74,38,.55)}
+.badge-rol.cliente{color:#d9ecff;background:rgba(37,80,120,.5)}
+
+.auth-card{
+  max-width:520px;margin:0 auto;background:#fbf3dc;
+  border:2px solid #3d3225;border-radius:10px;padding:1.8rem;
+  box-shadow:var(--sombra);
+}
+.auth-card .nota-admin{
+  margin-top:1.2rem;padding-top:1rem;border-top:1px solid #c3ae80;
+  font-size:.9rem;color:#6d5b3a;text-align:center;
+}
+.auth-card .nota-admin code{background:#25201a;color:var(--oro-claro);padding:1px 6px;border-radius:4px}
+
+.admin-bloque{margin-top:2rem}
+.admin-bloque h2{font-size:clamp(1.4rem,3vw,2rem);margin-bottom:.4rem}
+.admin-tabla{width:100%;border-collapse:collapse;background:#f8efD6;box-shadow:var(--sombra);font-size:.95rem}
+.admin-tabla th{background:var(--piedra);color:var(--oro-claro);font-family:"Cinzel",serif;letter-spacing:.08em;padding:.65rem;text-align:left;font-size:.72rem}
+.admin-tabla td{border:1px solid #8a7756;padding:.55rem .65rem;vertical-align:top}
+.admin-tabla tr:nth-child(even) td{background:#efdfb8}
+.admin-tabla .btn-mini{
+  font-family:"Cinzel",serif;font-size:.68rem;letter-spacing:.05em;
+  background:var(--terracota);color:#fff;border:none;border-radius:3px;
+  padding:.35rem .6rem;cursor:pointer;
+}
+.admin-tabla .btn-mini:hover{background:var(--terracota-osc)}
+.admin-tabla .vacio{text-align:center;color:#6d5b3a;font-style:italic}
+.admin-tabla-wrap{overflow-x:auto}
+
+@media(max-width:720px){
+  .nav-usuario{border-left:none;margin-left:0;padding-left:0;padding-top:.4rem}
+  .admin-tabla{font-size:.85rem}
+}
+

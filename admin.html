@@ -15,7 +15,7 @@
 <a class="logo" href="index.html"><img class="logo-img" src="img/logo-ha.png" alt="Logo HA"><span><strong>HA · CHINCHA MILENARIA</strong><span>Administración</span></span></a>
 <button class="btn-hamburguesa" type="button">☰</button>
 <div class="menu">
-<a href="index.html">Índice</a><a href="talleres.html">Talleres</a><a href="tienda.html">Tienda</a><a href="libro-visitas.html">Opiniones</a><a href="admin.html" class="activo">Admin</a>
+<a href="index.html">Índice</a><a href="talleres.html">Talleres</a><a href="donaciones.html">Apoyar</a><a href="participar.html">Participar</a><a href="admin.html" class="activo">Admin</a>
 </div>
 </div></nav>
 
@@ -24,33 +24,11 @@
 <p><span class="cargando" aria-hidden="true"></span>Comprobando sesión…</p>
 </section>
 
-<section id="admin-local" hidden>
-<span class="etiqueta">Modo local</span>
-<h1 class="titulo-grande" style="font-size:clamp(1.9rem,4.5vw,3rem)">El panel necesita la API</h1>
-<div class="aviso pendiente" role="note"><span aria-hidden="true">!</span><div><strong>No hay backend configurado.</strong> Define <code>apiUrl</code> en <code>js/config.js</code> y ejecuta el servidor. El panel no simula sesiones, datos ni moderación.</div></div>
-<p>La administración permitirá revisar opiniones pendientes y contenidos del museo. Ninguna acción se guardará sin una API y una base de datos reales.</p>
-<a class="btn btn-oro" href="index.html">Volver al museo</a>
-</section>
-
-<section id="admin-login" hidden>
-<div class="admin-login">
+<section id="admin-denegado" hidden>
 <span class="etiqueta">Acceso restringido</span>
-<h1 class="titulo-grande" style="font-size:clamp(1.8rem,4vw,2.5rem)">Ingreso del equipo</h1>
-<p>Usa las credenciales asignadas por la administración. La sesión se mantiene mediante una cookie HTTP-only; este sitio no guarda contraseñas en el navegador.</p>
-<form id="form-login" class="formulario" novalidate>
-<div class="campo">
-<label for="admin-email">Correo electrónico</label>
-<input id="admin-email" name="email" type="email" autocomplete="username" required>
-</div>
-<div class="campo">
-<label for="admin-password">Contraseña</label>
-<input id="admin-password" name="password" type="password" autocomplete="current-password" minlength="10" required>
-</div>
-<button type="submit" class="btn btn-oro">Iniciar sesión</button>
-<div id="login-respuesta" role="status" aria-live="polite"></div>
-</form>
-<p class="fuente">Si no recuerdas tus credenciales, contacta al responsable técnico del proyecto. No se incluyen usuarios de prueba en el sitio público.</p>
-</div>
+<h1 class="titulo-grande" style="font-size:clamp(1.9rem,4.5vw,3rem)">Necesitas una cuenta administradora</h1>
+<div class="aviso pendiente" role="note"><span aria-hidden="true">!</span><div>Inicia sesión con el correo del equipo administrador para gestionar talleres y niveles de donación.</div></div>
+<a class="btn btn-oro" href="login.html?redirect=admin.html">Ingresar como administrador</a>
 </section>
 
 <section id="admin-panel" hidden>
@@ -63,16 +41,48 @@
 <button type="button" id="admin-salir" class="btn btn-piedra">Cerrar sesión</button>
 </div>
 
-<div id="admin-resumen" class="admin-resumen" aria-live="polite"></div>
+<div id="admin-aviso" role="status" aria-live="polite"></div>
 
 <div class="admin-tabs" role="tablist" aria-label="Secciones de administración">
-<button type="button" role="tab" data-vista="opiniones" aria-selected="true">Opiniones</button>
-<button type="button" role="tab" data-vista="reservas" aria-selected="false">Reservas</button>
-<button type="button" role="tab" data-vista="pedidos" aria-selected="false">Pedidos</button>
-<button type="button" role="tab" data-vista="colaboraciones" aria-selected="false">Colaboraciones</button>
+<button type="button" role="tab" data-vista="talleres" aria-selected="true">Talleres</button>
+<button type="button" role="tab" data-vista="donaciones" aria-selected="false">Niveles de donación</button>
 </div>
 
-<section id="admin-vista" class="admin-vista" aria-live="polite"></section>
+<section id="vista-talleres" class="admin-vista" aria-live="polite">
+<h2 class="titulo-grande" style="font-size:clamp(1.5rem,3vw,2.1rem)">Nuevo taller</h2>
+<p class="fuente">Los talleres activos aparecen en la página pública de talleres.</p>
+<form id="form-taller" class="formulario" novalidate>
+<div class="campo"><label for="taller-nombre">Nombre del taller</label><input id="taller-nombre" name="nombre" type="text" maxlength="140" required placeholder="Ej. Taller de cerámica Chincha"></div>
+<div class="campo"><label for="taller-descripcion">Descripción</label><textarea id="taller-descripcion" name="descripcion" rows="3" maxlength="600" placeholder="Qué se hará y a quién está dirigido"></textarea></div>
+<div class="campo"><label for="taller-fecha">Fecha</label><input id="taller-fecha" name="fecha" type="date"></div>
+<div class="campo"><label for="taller-horario">Horario</label><input id="taller-horario" name="horario" type="text" maxlength="80" placeholder="Ej. 10:00 - 13:00"></div>
+<div class="campo"><label for="taller-lugar">Lugar</label><input id="taller-lugar" name="lugar" type="text" maxlength="140" placeholder="Ej. Mirador El Centinela"></div>
+<div class="campo"><label for="taller-precio">Precio (S/)</label><input id="taller-precio" name="precio" type="number" min="0" step="0.10" placeholder="Ej. 10"></div>
+<div class="campo"><label for="taller-cupos">Cupos</label><input id="taller-cupos" name="cupos" type="number" min="0" step="1" placeholder="Ej. 20"></div>
+<div class="campo" style="display:flex;gap:.6rem;align-items:center"><input id="taller-activo" name="activo" type="checkbox" checked style="width:auto"><label for="taller-activo" style="text-transform:none;letter-spacing:0;font-family:inherit;margin:0">Publicar este taller</label></div>
+<button type="submit" class="btn btn-oro">Guardar taller</button>
+</form>
+
+<h2 class="titulo-grande" style="font-size:clamp(1.5rem,3vw,2.1rem);margin-top:2rem">Talleres registrados</h2>
+<div class="admin-tabla-wrap"><table class="admin-tabla"><thead><tr><th>Taller</th><th>Fecha / lugar</th><th>Precio</th><th>Cupos</th><th>Estado</th><th></th></tr></thead><tbody id="tabla-talleres"><tr><td colspan="6" class="vacio">Cargando…</td></tr></tbody></table></div>
+</section>
+
+<section id="vista-donaciones" class="admin-vista" hidden aria-live="polite">
+<h2 class="titulo-grande" style="font-size:clamp(1.5rem,3vw,2.1rem)">Nuevo nivel de donación</h2>
+<p class="fuente">Los niveles activos aparecen en el formulario de donación con su monto mínimo y recompensa.</p>
+<form id="form-nivel" class="formulario" novalidate>
+<div class="campo"><label for="nivel-nombre">Nivel</label><input id="nivel-nombre" name="nivel" type="text" maxlength="80" required placeholder="Ej. Curaca"></div>
+<div class="campo"><label for="nivel-monto">Monto mínimo (S/)</label><input id="nivel-monto" name="monto_minimo" type="number" min="0" step="0.10" required placeholder="Ej. 350"></div>
+<div class="campo"><label for="nivel-recompensa">Recompensa</label><input id="nivel-recompensa" name="recompensa" type="text" maxlength="140" required placeholder="Ej. Reconocimiento Curaca"></div>
+<div class="campo"><label for="nivel-descripcion">Descripción</label><textarea id="nivel-descripcion" name="descripcion" rows="3" maxlength="500" placeholder="Detalle de la recompensa"></textarea></div>
+<div class="campo"><label for="nivel-orden">Orden</label><input id="nivel-orden" name="orden" type="number" min="0" step="1" placeholder="Ej. 1"></div>
+<div class="campo" style="display:flex;gap:.6rem;align-items:center"><input id="nivel-activo" name="activo" type="checkbox" checked style="width:auto"><label for="nivel-activo" style="text-transform:none;letter-spacing:0;font-family:inherit;margin:0">Publicar este nivel</label></div>
+<button type="submit" class="btn btn-oro">Guardar nivel</button>
+</form>
+
+<h2 class="titulo-grande" style="font-size:clamp(1.5rem,3vw,2.1rem);margin-top:2rem">Niveles registrados</h2>
+<div class="admin-tabla-wrap"><table class="admin-tabla"><thead><tr><th>Nivel</th><th>Monto mínimo</th><th>Recompensa</th><th>Orden</th><th>Estado</th><th></th></tr></thead><tbody id="tabla-niveles"><tr><td colspan="6" class="vacio">Cargando…</td></tr></tbody></table></div>
+</section>
 </section>
 </main>
 
@@ -80,7 +90,10 @@
 
 <script src="js/config.js"></script>
 <script src="js/api.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/admin-panel.js"></script>
 <script src="js/main.js"></script>
-<script src="js/admin.js"></script>
 </body>
 </html>
