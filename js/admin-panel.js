@@ -501,7 +501,9 @@
     if (!tbody) return;
     tbody.innerHTML = '<tr><td colspan="6" class="vacio">Cargando…</td></tr>';
     try {
+      console.log('cargarUsuarios: llamando sb.listarUsuarios()');
       const items = await sb.listarUsuarios();
+      console.log('cargarUsuarios: resultado:', items);
       if (!items.length) {
         tbody.innerHTML = '<tr><td colspan="6" class="vacio">No hay usuarios registrados.</td></tr>';
         return;
