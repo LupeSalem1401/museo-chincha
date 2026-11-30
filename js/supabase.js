@@ -310,11 +310,16 @@
 
   async function listarUsuarios() {
     const sb = getCliente();
-    if (!sb) return [];
+    if (!sb) {
+      console.error('listarUsuarios: Supabase client not available');
+      return [];
+    }
+    console.log('listarUsuarios: querying usuarios table...');
     const { data, error } = await sb
       .from('usuarios')
       .select('email,nombre,role,ultimo_acceso,creado_en')
       .order('creado_en', { ascending: false });
+    console.log('listarUsuarios: result:', { data, error });
     if (error) throw new Error(mensajeError(error));
     return data || [];
   }
