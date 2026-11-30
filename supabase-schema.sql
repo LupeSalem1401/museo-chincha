@@ -256,9 +256,9 @@ DROP POLICY IF EXISTS "usuarios insertar publico" ON public.usuarios;
 CREATE POLICY "usuarios insertar publico" ON public.usuarios
     FOR INSERT TO anon, authenticated WITH CHECK (TRUE);
 
-DROP POLICY IF EXISTS "usuarios lectura propia" ON public.usuarios;
-CREATE POLICY "usuarios lectura propia" ON public.usuarios
-    FOR SELECT TO anon, authenticated USING (email = current_setting('request.jwt.claims', true)::json->>'email' OR TRUE);
+DROP POLICY IF EXISTS "usuarios lectura panel" ON public.usuarios;
+CREATE POLICY "usuarios lectura panel" ON public.usuarios
+    FOR SELECT TO anon, authenticated USING (TRUE);
 
 -- ============================================================
 -- PERMISOS DE TABLA (necesarios además de las políticas RLS)
