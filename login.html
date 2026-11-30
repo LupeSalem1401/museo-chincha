@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ingresar — HA Chincha Milenaria</title>
-<meta name="description" content="Ingresa al museo HA Chincha Milenaria. Cualquier correo entra como cliente; el correo administrador accede al panel de gestión.">
+<title>Iniciar sesión — HA Chincha Milenaria</title>
+<meta name="description" content="Inicia sesión o regístrate en el museo HA Chincha Milenaria. Los clientes pueden inscribirse a talleres, donar y recibir su premio en la dirección indicada. El correo administrador accede al panel de gestión.">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="stylesheet" href="css/estilos.css">
@@ -15,15 +15,15 @@
 <a class="logo" href="index.html"><img class="logo-img" src="img/logo-ha.png" alt="Logo HA"><span><strong>HA · CHINCHA MILENARIA</strong><span>Atlas del Valle</span></span></a>
 <button class="btn-hamburguesa" type="button">☰</button>
 <div class="menu">
-<a href="index.html">Índice</a><a href="cultura-chincha.html">Chincha ★</a><a href="talleres.html">Talleres</a><a href="tienda.html">Tienda</a><a href="participar.html">Participar</a><a href="donaciones.html">♥ Apoyar</a><a href="login.html" class="activo">Ingresar</a>
+<a href="index.html">Índice</a><a href="cultura-chincha.html">Chincha ★</a><a href="talleres.html">Talleres</a><a href="tienda.html">Tienda</a><a href="donaciones.html">♥ Apoyar</a>
 </div>
 </div></nav>
 
 <header class="cabecera-experiencia">
 <div class="contenedor">
 <nav class="migas" aria-label="Ruta de navegación"><a href="index.html">Índice</a> · Ingresar</nav>
-<h1>Ingresa al museo</h1>
-<p>Usa tu correo para entrar. Cualquier correo válido obtiene el rol <strong>Cliente</strong>. El correo del equipo administrador accede al <strong>Panel de administración</strong>.</p>
+<h1>Inicia sesión o regístrate</h1>
+<p>Crea tu cuenta o ingresa con tu correo y contraseña. Como <strong>Cliente</strong> podrás inscribirte a talleres, donar y recibir tu premio en la dirección que indiques. La cuenta del equipo administrador accede al <strong>Panel de administración</strong>.</p>
 </div>
 </header>
 
@@ -34,19 +34,42 @@
 <div id="login-sesion" hidden></div>
 
 <form id="form-login" class="formulario" novalidate>
-<div class="campo">
+<span class="etiqueta">Acceso de clientes</span>
+<h2 class="titulo-grande" style="font-size:clamp(1.5rem,3.4vw,2rem);margin-top:.4rem">Ingresar o registrarme</h2>
+<div class="chips" role="tablist" aria-label="Modo de acceso">
+<button type="button" class="chip activo" data-modo="ingresar" role="tab" aria-selected="true">Ingresar</button>
+<button type="button" class="chip" data-modo="registrar" role="tab" aria-selected="false">Registrarme</button>
+</div>
+<div class="campo" id="campo-login-nombre" hidden>
 <label for="login-nombre">Nombre</label>
-<input id="login-nombre" name="nombre" type="text" maxlength="120" autocomplete="name" required placeholder="Tu nombre">
+<input id="login-nombre" name="nombre" type="text" maxlength="120" autocomplete="name" placeholder="Tu nombre">
 </div>
 <div class="campo">
 <label for="login-email">Correo electrónico</label>
 <input id="login-email" name="email" type="email" maxlength="160" autocomplete="email" required placeholder="tucorreo@ejemplo.com">
 </div>
-<button type="submit" class="btn btn-oro">Ingresar</button>
-<p class="fuente">No se solicita contraseña: este acceso es una demostración con sesión guardada en el navegador.</p>
+<div class="campo">
+<label for="login-password">Contraseña</label>
+<input id="login-password" name="password" type="password" minlength="6" autocomplete="current-password" required placeholder="Mínimo 6 caracteres">
+</div>
+<div class="campo" id="campo-login-confirmar" hidden>
+<label for="login-confirmar">Repite la contraseña</label>
+<input id="login-confirmar" name="confirmar" type="password" minlength="6" autocomplete="new-password" placeholder="Repite tu contraseña">
+</div>
+<button type="submit" class="btn btn-oro" id="login-submit">Ingresar</button>
+<p class="fuente" id="login-ayuda">Ingresa con el correo y la contraseña con los que te registraste. Si aún no tienes cuenta, pulsa <strong>Registrarme</strong>. La contraseña se guarda cifrada (hash SHA-256) en este navegador como demostración.</p>
 </form>
 
-<p class="nota-admin">Cualquier correo entra como <strong>Cliente</strong>.<br>Administrador: <code>2511130208@undc.edu.pe</code></p>
+<div class="auth-registro">
+<p><strong>¿Qué puedes hacer como cliente?</strong></p>
+<ul>
+<li>Inscribirte a los <a href="talleres.html#inscripcion">talleres</a> publicados por el equipo.</li>
+<li><a href="donaciones.html#formulario">Donar</a> y elegir un premio o recompensa.</li>
+<li>Indicar la <strong>dirección de entrega</strong> de tu premio y revisar tus registros en <a href="cuenta.html">Mi cuenta</a>.</li>
+</ul>
+</div>
+
+<p class="nota-admin">Los correos nuevos se registran como <strong>Cliente</strong>.<br>Administrador: <code>2511130208@undc.edu.pe</code><br>La primera vez, el administrador también debe <strong>registrar</strong> su contraseña.</p>
 </div>
 </main>
 

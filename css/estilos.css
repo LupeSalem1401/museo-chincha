@@ -606,6 +606,58 @@ figure.arte figcaption{ background:#2a2116; }
 .badge-rol.admin{color:#ffd9a8;background:rgba(156,74,38,.55)}
 .badge-rol.cliente{color:#d9ecff;background:rgba(37,80,120,.5)}
 
+/* Botón "Iniciar sesión" de la navegación */
+.menu .nav-login{
+  display:inline-block;
+  font-family:"Cinzel",serif;
+  font-size:.78rem;letter-spacing:.06em;
+  color:#241c0e!important;
+  background:linear-gradient(180deg,var(--oro-claro),var(--oro) 60%,#9a7a15);
+  border:2px solid #6e5410!important;
+  border-radius:3px;
+  padding:.42rem .85rem!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.25);
+  text-transform:uppercase;
+}
+.menu .nav-login:hover{
+  transform:translateY(-1px);
+  color:#241c0e!important;
+  background:linear-gradient(180deg,#f3d98a,var(--oro-claro) 60%,var(--oro));
+}
+
+/* Mi cuenta / registros del cliente */
+.auth-registro{
+  margin-top:1.2rem;padding:1rem;background:#fffdf2;
+  border:1px dashed #8a7756;border-radius:6px;
+}
+.auth-registro ul{margin:.5rem 0 0;padding-left:1.2rem}
+.auth-registro li{margin-bottom:.35rem}
+.cuenta-cabecera{
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap;
+  background:#fbf3dc;border:2px solid #3d3225;border-radius:8px;padding:1.4rem;box-shadow:var(--sombra);
+}
+.cuenta-acciones{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem}
+.registros-lista{display:grid;gap:.9rem;margin-top:1rem}
+.registro-card{
+  display:flex;gap:1rem;align-items:flex-start;
+  background:#fffdf2;border:1px solid #c3ae80;border-left:5px solid var(--oro);
+  border-radius:6px;padding:1rem;
+}
+.registro-card.registro-cancelado{border-left-color:var(--error)}
+.registro-card .aviso{margin:.7rem 0 0}
+.registro-icono{font-size:1.7rem;line-height:1;flex:0 0 auto}
+.registro-premio{width:72px;height:72px;object-fit:cover;border-radius:6px;border:2px solid var(--oro);flex:0 0 auto;background:#efe0b8}
+.registro-cuerpo{flex:1;min-width:0}
+.registro-cuerpo h3{margin:.3rem 0;font-size:1.15rem}
+.registro-cuerpo p{margin:.2rem 0;text-align:left}
+.tarjeta-experiencia .btn{margin-top:.6rem;align-self:flex-start}
+.recompensa .btn-mini{
+  margin-left:auto;flex:0 0 auto;font-family:"Cinzel",serif;font-size:.68rem;
+  letter-spacing:.05em;background:var(--terracota);color:#fff;border:none;
+  border-radius:3px;padding:.4rem .7rem;cursor:pointer;
+}
+.recompensa .btn-mini:hover{background:var(--terracota-osc)}
+
 .auth-card{
   max-width:520px;margin:0 auto;background:#fbf3dc;
   border:2px solid #3d3225;border-radius:10px;padding:1.8rem;
@@ -631,6 +683,12 @@ figure.arte figcaption{ background:#2a2116; }
 .admin-tabla .btn-mini:hover{background:var(--terracota-osc)}
 .admin-tabla .vacio{text-align:center;color:#6d5b3a;font-style:italic}
 .admin-tabla-wrap{overflow-x:auto}
+.admin-celda-media{display:flex;gap:.55rem;align-items:center}
+.admin-thumb{width:46px;height:46px;object-fit:cover;border-radius:4px;border:1px solid #8a7756;flex:0 0 auto;background:#efe0b8}
+.admin-thumb-vacio{display:grid;place-items:center;width:46px;height:46px;border-radius:4px;border:1px dashed #8a7756;background:#efe0b8;font-size:1.3rem;flex:0 0 auto}
+.admin-imagen-preview{display:flex;gap:.8rem;align-items:center;margin:.2rem 0 .8rem;padding:.6rem;border:1px dashed var(--oro);border-radius:6px;background:#fff8e2}
+.admin-imagen-preview[hidden]{display:none}
+.admin-imagen-preview img{width:72px;height:72px;object-fit:cover;border-radius:4px;border:1px solid #8a7756;background:#efe0b8}
 
 @media(max-width:720px){
   .nav-usuario{border-left:none;margin-left:0;padding-left:0;padding-top:.4rem}

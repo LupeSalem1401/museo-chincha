@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi cuenta — HA Chincha Milenaria</title>
+<meta name="description" content="Revisa tus inscripciones a talleres, tus donaciones y la dirección de entrega de tu premio en HA Chincha Milenaria.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/experiencias.css">
+</head>
+<body>
+<div class="cinta-museo">✦ HA · Mi cuenta · Clientes ✦</div>
+<nav class="nav-piedra" aria-label="Navegación principal"><div class="nav-inner">
+<a class="logo" href="index.html"><img class="logo-img" src="img/logo-ha.png" alt="Logo HA"><span><strong>HA · CHINCHA MILENARIA</strong><span>Atlas del Valle</span></span></a>
+<button class="btn-hamburguesa" type="button">☰</button>
+<div class="menu">
+<a href="index.html">Índice</a><a href="cultura-chincha.html">Chincha ★</a><a href="talleres.html">Talleres</a><a href="tienda.html">Tienda</a><a href="donaciones.html">♥ Apoyar</a>
+</div>
+</div></nav>
+
+<header class="cabecera-experiencia">
+<div class="contenedor">
+<nav class="migas" aria-label="Ruta de navegación"><a href="index.html">Índice</a> · Mi cuenta</nav>
+<h1>Mi cuenta</h1>
+<p>Aquí ves tus inscripciones a talleres y tus donaciones, con el premio elegido y la dirección de entrega que registraste.</p>
+</div>
+</header>
+
+<main id="contenido-principal" class="contenedor seccion">
+<div id="cuenta-contenido" aria-live="polite">
+<p><span class="cargando" aria-hidden="true"></span>Comprobando sesión…</p>
+</div>
+</main>
+
+<footer><div class="footer-base">© <span id="anio">2026</span> HA Chincha Milenaria · Mi cuenta</div></footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cuenta.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

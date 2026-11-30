@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscripción a taller — HA Chincha Milenaria</title>
+<meta name="description" content="Inscríbete a un taller de HA Chincha Milenaria. Completa tus datos y, si el taller es de pago, registra tu código de Yape de 3 dígitos.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/experiencias.css">
+</head>
+<body>
+<div class="cinta-museo">✦ HA · Inscripción a talleres · Mirador El Centinela Km 185 ✦</div>
+<nav class="nav-piedra" aria-label="Navegación principal"><div class="nav-inner">
+<a class="logo" href="index.html"><img class="logo-img" src="img/logo-ha.png" alt="Logo HA"><span><strong>HA · CHINCHA MILENARIA</strong><span>Atlas del Valle</span></span></a>
+<button class="btn-hamburguesa" type="button">☰</button>
+<div class="menu">
+<a href="index.html">Índice</a><a href="cultura-chincha.html">Chincha ★</a><a href="talleres.html" class="activo">Talleres</a><a href="tienda.html">Tienda</a><a href="cuento.html">Cuento</a><a href="donaciones.html" style="border:2px solid var(--oro)">♥ Apoyar</a>
+</div>
+</div></nav>
+
+<header class="cabecera-experiencia">
+<div class="contenedor">
+<nav class="migas" aria-label="Ruta de navegación"><a href="index.html">Índice</a> · <a href="talleres.html">Talleres</a> · Inscripción</nav>
+<h1>Inscripción a taller</h1>
+<p>Completa tus datos para reservar tu cupo. Si el taller es de pago, registra el código de Yape de 3 dígitos que aparece en tu comprobante.</p>
+</div>
+</header>
+
+<main id="contenido-principal" class="contenedor seccion">
+<div class="layout-dos">
+<section aria-labelledby="taller-titulo">
+<span class="etiqueta">Taller elegido</span>
+<h2 id="taller-titulo" class="titulo-grande" style="font-size:clamp(1.7rem,3.8vw,2.4rem)">Cargando taller…</h2>
+<div id="taller-resumen" class="taller-resumen" aria-live="polite">
+<p><span class="cargando" aria-hidden="true"></span>Cargando datos del taller…</p>
+</div>
+<div id="pago-yape" class="pago-yape" hidden>
+<h3>Pago por Yape</h3>
+<p>Yapea al <strong>928 312 588</strong> (HA · Chincha Milenaria) y escribe el <strong>código de 3 dígitos</strong> que aparece en tu comprobante. El equipo verificará el pago antes de confirmar tu cupo.</p>
+</div>
+<p style="margin-top:1.2rem"><a class="btn btn-piedra" href="talleres.html">← Volver a talleres</a></p>
+</section>
+
+<section aria-labelledby="form-titulo">
+<span class="etiqueta">Tus datos</span>
+<h2 id="form-titulo" class="titulo-grande" style="font-size:clamp(1.7rem,3.8vw,2.4rem)">Formulario de inscripción</h2>
+<div id="aviso-sesion" hidden></div>
+<form id="form-inscripcion-taller" class="formulario" novalidate>
+<input type="hidden" name="taller_id" id="ins-taller-id">
+<input type="hidden" name="taller_nombre" id="ins-taller-nombre">
+<div class="campo">
+<label for="ins-nombre">Nombre completo</label>
+<input id="ins-nombre" name="nombre" type="text" maxlength="120" autocomplete="name" required placeholder="Tu nombre">
+</div>
+<div class="campo">
+<label for="ins-email">Correo electrónico</label>
+<input id="ins-email" name="email" type="email" maxlength="160" autocomplete="email" required placeholder="tucorreo@ejemplo.com">
+</div>
+<div class="campo">
+<label for="ins-telefono">Teléfono / WhatsApp <span class="opcional">(opcional)</span></label>
+<input id="ins-telefono" name="telefono" type="tel" maxlength="30" autocomplete="tel" placeholder="+51 999 999 999">
+</div>
+<div class="campo">
+<label for="ins-edad">Edad <span class="opcional">(opcional)</span></label>
+<input id="ins-edad" name="edad" type="number" min="0" max="120" step="1" inputmode="numeric" placeholder="Ej. 28">
+</div>
+<div class="campo">
+<label for="ins-cantidad">Número de personas</label>
+<input id="ins-cantidad" name="cantidad" type="number" min="1" max="20" step="1" value="1" required>
+</div>
+<div class="campo">
+<label for="ins-mensaje">Mensaje <span class="opcional">(opcional)</span></label>
+<textarea id="ins-mensaje" name="mensaje" rows="3" maxlength="500" placeholder="Edad de los participantes, consultas o coordinación."></textarea>
+</div>
+<div class="campo" id="campo-codigo-yape" hidden>
+<label for="ins-codigo">Código de Yape (3 dígitos)</label>
+<input id="ins-codigo" name="codigo_yape" type="text" inputmode="numeric" maxlength="3" pattern="[0-9]{3}" autocomplete="off" placeholder="Ej. 123">
+<p class="fuente" style="margin:.25rem 0 0">Obligatorio para talleres de pago. Aparece en tu app Yape al confirmar la operación.</p>
+</div>
+<div class="campo" style="display:flex;gap:.6rem;align-items:flex-start">
+<input id="ins-terminos" name="acepta_terminos" type="checkbox" required style="width:auto;margin-top:.35rem">
+<label for="ins-terminos" style="text-transform:none;letter-spacing:0;font-family:inherit;font-size:.95rem;margin:0">Acepto que el equipo use mis datos para confirmar mi cupo en el taller.</label>
+</div>
+<div style="position:absolute;left:-9999px" aria-hidden="true">
+<label for="ins-sitio-web">No completar</label>
+<input id="ins-sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
+</div>
+<button type="submit" class="btn btn-oro">Enviar inscripción</button>
+<p class="fuente">Si aún no tienes sesión, el formulario te pedirá iniciar sesión o registrarte como cliente.</p>
+</form>
+</section>
+</div>
+</main>
+
+<footer><div class="footer-grid"><div><h3 style="color:var(--oro-claro)">HA · Talleres</h3><p>Mirador Km 185 · 928312588 · <a href="index.html">Índice</a></p></div><div><h4 style="color:var(--oro-claro)">HA</h4><p><a href="tienda.html">Tienda</a><br><a href="cuento.html">Cuento</a></p></div><div><h4 style="color:var(--oro-claro)">Apoyo</h4><p><a href="donaciones.html">Donar</a></p></div></div><div class="footer-base">© <span id="anio">2026</span> HA Chincha Milenaria · Inscripción</div></footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/inscripcion.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

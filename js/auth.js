@@ -1,13 +1,19 @@
-/* Sesión simple del museo (similar a CINEASTRA):
-   - Cualquier correo válido entra como "cliente".
+/* Sesión del museo con contraseña:
+   - Registro e ingreso con correo y contraseña.
+   - La contraseña se guarda como hash SHA-256 en localStorage (demo).
    - El correo administrador entra como "admin".
-   No hay contraseña ni backend: la sesión se guarda en localStorage.
+   No hay backend: la sesión se guarda en localStorage.
    Para producción conviene reemplazarlo por Supabase Auth. */
 (function () {
   'use strict';
 
   const ADMIN_EMAIL = '2511130208@undc.edu.pe';
   const CLAVE = 'museo_sesion_v1';
+  const CLAVE_CLIENTES = 'museo_clientes_v1';
+  const CLAVE_REGISTROS = 'museo_registros_v1';
+  const CLAVE_CANCELACIONES = 'museo_cancelaciones_aceptadas_v1';
+  const CLAVE_CREDENCIALES = 'museo_credenciales_v1';
+  const MIN_PASSWORD = 6;
 
   function normalizarEmail(valor) {
     return String(valor || '').trim().toLowerCase();
@@ -53,20 +59,272 @@
     return Boolean(actual) && normalizarEmail(actual.email) === ADMIN_EMAIL;
   }
 
-  function login(nombre, email) {
+  /* ===================== CLIENTES REGISTRADOS ===================== */
+
+  function getClientes() {
+    try {
+      const crudo = JSON.parse(localStorage.getItem(CLAVE_CLIENTES) || '[]');
+      return Array.isArray(crudo) ? crudo : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function registrarCliente(user) {
+    if (!user || !user.email || isAdmin(user)) return;
+    try {
+      const lista = getClientes();
+      const email = normalizarEmail(user.email);
+      const registro = {
+        nombre: String(user.nombre || '').trim(),
+        email: email,
+        role: 'cliente',
+        registradoEn: user.creadoEn || new Date().toISOString()
+      };
+      const indice = lista.findIndex((c) => normalizarEmail(c.email) === email);
+      if (indice >= 0) lista[indice] = registro;
+      else lista.push(registro);
+      localStorage.setItem(CLAVE_CLIENTES, JSON.stringify(lista.slice(-300)));
+    } catch (error) { /* almacenamiento no disponible */ }
+  }
+
+  /* ===================== REGISTROS DEL CLIENTE ===================== */
+
+  function leerRegistros() {
+    try {
+      const crudo = JSON.parse(localStorage.getItem(CLAVE_REGISTROS) || '[]');
+      return Array.isArray(crudo) ? crudo : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function recordarRegistro(registro) {
+    if (!registro) return;
+    try {
+      const lista = leerRegistros();
+      const item = Object.assign({ guardadoEn: new Date().toISOString() }, registro);
+      lista.unshift(item);
+      localStorage.setItem(CLAVE_REGISTROS, JSON.stringify(lista.slice(0, 100)));
+    } catch (error) { /* almacenamiento no disponible */ }
+  }
+
+  function limpiarRegistros() {
+    try { localStorage.removeItem(CLAVE_REGISTROS); } catch (error) { /* nada */ }
+  }
+
+  function actualizarRegistro(codigo, cambios) {
+    if (!codigo || !cambios) return;
+    try {
+      const lista = leerRegistros().map((r) => {
+        if (String(r.codigo) !== String(codigo)) return r;
+        return Object.assign({}, r, cambios);
+      });
+      localStorage.setItem(CLAVE_REGISTROS, JSON.stringify(lista));
+    } catch (error) { /* almacenamiento no disponible */ }
+  }
+
+  function eliminarRegistro(codigo) {
+    if (!codigo) return;
+    try {
+      const lista = leerRegistros().filter((r) => String(r.codigo) !== String(codigo));
+      localStorage.setItem(CLAVE_REGISTROS, JSON.stringify(lista));
+    } catch (error) { /* almacenamiento no disponible */ }
+  }
+
+  function leerCancelacionesAceptadas() {
+    try {
+      const crudo = JSON.parse(localStorage.getItem(CLAVE_CANCELACIONES) || '[]');
+      return Array.isArray(crudo) ? crudo.map(String) : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function aceptarCancelacion(codigo) {
+    if (!codigo) return;
+    try {
+      const lista = leerCancelacionesAceptadas();
+      if (lista.indexOf(String(codigo)) < 0) lista.push(String(codigo));
+      localStorage.setItem(CLAVE_CANCELACIONES, JSON.stringify(lista.slice(-500)));
+    } catch (error) { /* almacenamiento no disponible */ }
+  }
+
+  /* ===================== CONTRASEÑAS ===================== */
+
+  function getCredenciales() {
+    try {
+      const crudo = JSON.parse(localStorage.getItem(CLAVE_CREDENCIALES) || '{}');
+      return crudo && typeof crudo === 'object' && !Array.isArray(crudo) ? crudo : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function getCredencial(email) {
+    return getCredenciales()[normalizarEmail(email)] || null;
+  }
+
+  function guardarCredencial(email, hash, nombre) {
+    try {
+      const lista = getCredenciales();
+      const previa = lista[normalizarEmail(email)] || {};
+      lista[normalizarEmail(email)] = {
+        hash: hash,
+        nombre: String(nombre || previa.nombre || '').trim(),
+        creadoEn: previa.creadoEn || new Date().toISOString()
+      };
+      localStorage.setItem(CLAVE_CREDENCIALES, JSON.stringify(lista));
+    } catch (error) { /* almacenamiento no disponible */ }
+  }
+
+  async function hashPassword(password) {
+    const texto = String(password || '');
+    try {
+      if (window.crypto && window.crypto.subtle && typeof window.TextEncoder === 'function') {
+        const buffer = await window.crypto.subtle.digest('SHA-256', new window.TextEncoder().encode(texto));
+        return Array.from(new Uint8Array(buffer)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      }
+    } catch (error) { /* usa el respaldo simple */ }
+    let hash = 0;
+    for (let i = 0; i < texto.length; i++) {
+      hash = ((hash << 5) - hash + texto.charCodeAt(i)) | 0;
+    }
+    return 'fb-' + (hash >>> 0).toString(16) + '-' + texto.length;
+  }
+
+  function passwordValida(password) {
+    return String(password || '').length >= MIN_PASSWORD;
+  }
+
+  async function registrarUsuarioSupabase(email, nombre, passwordHash) {
+    const sb = window.MuseoSupabase;
+    if (!sb || !sb.disponible()) return { ok: true }; // Si no hay Supabase, continuar solo local
+    try {
+      const cliente = sb.getCliente();
+      if (!cliente) return { ok: true };
+      const { error } = await cliente
+        .from('usuarios')
+        .insert({ email: email, nombre: nombre, password_hash: passwordHash, role: email === ADMIN_EMAIL ? 'admin' : 'cliente' });
+      if (error) {
+        if (/duplicate key|unique/i.test(String(error.message))) {
+          return { ok: false, error: 'Ese correo ya está registrado en Supabase.' };
+        }
+        console.warn('No se pudo registrar en Supabase:', error.message);
+      }
+      return { ok: true };
+    } catch (error) {
+      console.warn('Error registrando en Supabase:', error);
+      return { ok: true }; // No bloquear si falla Supabase
+    }
+  }
+
+  async function verificarUsuarioSupabase(email, passwordHash) {
+    const sb = window.MuseoSupabase;
+    if (!sb || !sb.disponible()) return { ok: true, usuario: null }; // Si no hay Supabase, continuar solo local
+    try {
+      const cliente = sb.getCliente();
+      if (!cliente) return { ok: true, usuario: null };
+      const { data, error } = await cliente
+        .from('usuarios')
+        .select('email,nombre,password_hash,role,activo')
+        .eq('email', email)
+        .maybeSingle();
+      if (error) {
+        console.warn('Error verificando en Supabase:', error.message);
+        return { ok: true, usuario: null };
+      }
+      if (!data) {
+        return { ok: false, error: 'No existe una cuenta con ese correo en Supabase. Regístrate primero.' };
+      }
+      if (!data.activo) {
+        return { ok: false, error: 'Esta cuenta está desactivada.' };
+      }
+      if (data.password_hash !== passwordHash) {
+        return { ok: false, error: 'Contraseña incorrecta. Inténtalo de nuevo.' };
+      }
+      return { ok: true, usuario: { email: data.email, nombre: data.nombre, role: data.role } };
+    } catch (error) {
+      console.warn('Error verificando en Supabase:', error);
+      return { ok: true, usuario: null };
+    }
+  }
+
+  /* ===================== SESIÓN ===================== */
+
+  function iniciarSesion(nombre, email, creadoEn) {
     const limpio = normalizarEmail(email);
-    if (!emailValido(limpio)) return { ok: false, error: 'Escribe un correo válido.' };
-    const nombreLimpio = String(nombre || '').trim();
-    if (nombreLimpio.length < 2) return { ok: false, error: 'Escribe tu nombre.' };
+    const nombreLimpio = String(nombre || '').trim() || limpio.split('@')[0] || 'Cliente';
     const user = {
       nombre: nombreLimpio,
       email: limpio,
       role: limpio === ADMIN_EMAIL ? 'admin' : 'cliente',
-      creadoEn: new Date().toISOString()
+      creadoEn: creadoEn || new Date().toISOString()
     };
     guardar(user);
+    registrarCliente(user);
     document.dispatchEvent(new CustomEvent('museo:sesion', { detail: user }));
+    
+    // Actualizar último acceso en Supabase
+    if (window.MuseoSupabase && typeof window.MuseoSupabase.actualizarUltimoAcceso === 'function') {
+      window.MuseoSupabase.actualizarUltimoAcceso(limpio).catch(() => {});
+    }
+    
     return { ok: true, user: user };
+  }
+
+  async function registrar(datos) {
+    const nombre = String((datos && datos.nombre) || '').trim();
+    const email = normalizarEmail(datos && datos.email);
+    const password = String((datos && datos.password) || '');
+    const confirmar = String((datos && datos.confirmar) || '');
+    if (nombre.length < 2) return { ok: false, error: 'Escribe tu nombre (mínimo 2 letras).' };
+    if (!emailValido(email)) return { ok: false, error: 'Escribe un correo válido.' };
+    if (!passwordValida(password)) return { ok: false, error: 'La contraseña debe tener al menos ' + MIN_PASSWORD + ' caracteres.' };
+    if (password !== confirmar) return { ok: false, error: 'Las contraseñas no coinciden.' };
+    if (getCredencial(email)) return { ok: false, error: 'Ese correo ya está registrado localmente. Inicia sesión con tu contraseña.' };
+    
+    const passwordHash = await hashPassword(password);
+    
+    // Registrar en Supabase
+    const supabaseResult = await registrarUsuarioSupabase(email, nombre, passwordHash);
+    if (!supabaseResult.ok) return supabaseResult;
+    
+    // Guardar localmente
+    guardarCredencial(email, passwordHash, nombre);
+    return iniciarSesion(nombre, email);
+  }
+
+  async function ingresar(datos) {
+    const email = normalizarEmail(datos && datos.email);
+    const password = String((datos && datos.password) || '');
+    if (!emailValido(email)) return { ok: false, error: 'Escribe un correo válido.' };
+    if (!password) return { ok: false, error: 'Escribe tu contraseña.' };
+
+    const passwordHash = await hashPassword(password);
+    
+    // Verificar en Supabase primero
+    const supabaseResult = await verificarUsuarioSupabase(email, passwordHash);
+    if (!supabaseResult.ok) return supabaseResult;
+    
+    // Verificar localmente (compatibilidad con cuentas existentes)
+    const credencial = getCredencial(email);
+    if (!credencial) {
+      const cliente = getClientes().find((c) => normalizarEmail(c.email) === email);
+      const esAdmin = email === ADMIN_EMAIL;
+      if (!cliente && !esAdmin && !supabaseResult.usuario) {
+        return { ok: false, error: 'No existe una cuenta con ese correo. Regístrate primero.' };
+      }
+      if (!passwordValida(password)) return { ok: false, error: 'La contraseña debe tener al menos ' + MIN_PASSWORD + ' caracteres.' };
+      guardarCredencial(email, passwordHash, cliente ? cliente.nombre : (supabaseResult.usuario ? supabaseResult.usuario.nombre : ''));
+    } else if (credencial.hash !== passwordHash) {
+      return { ok: false, error: 'Contraseña incorrecta. Inténtalo de nuevo.' };
+    }
+
+    const actual = getCredencial(email) || credencial || {};
+    const cliente = getClientes().find((c) => normalizarEmail(c.email) === email);
+    const nombreUsuario = cliente ? cliente.nombre : (actual.nombre || (supabaseResult.usuario ? supabaseResult.usuario.nombre : ''));
+    return iniciarSesion(nombreUsuario, email, cliente ? cliente.registradoEn : null);
   }
 
   function logout() {
@@ -74,11 +332,14 @@
     document.dispatchEvent(new CustomEvent('museo:sesion', { detail: null }));
   }
 
+  function destinoActual() {
+    return (location.pathname.split('/').pop() || 'index.html') + location.search + location.hash;
+  }
+
   function requireAdmin() {
     const user = getUser();
     if (!user || !isAdmin(user)) {
-      const destino = (location.pathname.split('/').pop() || 'admin.html') + location.search;
-      location.replace('login.html?redirect=' + encodeURIComponent(destino));
+      location.replace('login.html?redirect=' + encodeURIComponent(destinoActual()));
       return null;
     }
     return user;
@@ -87,18 +348,20 @@
   function requireCliente() {
     const user = getUser();
     if (!user) {
-      const destino = (location.pathname.split('/').pop() || 'index.html') + location.search;
-      location.replace('login.html?redirect=' + encodeURIComponent(destino));
+      location.replace('login.html?redirect=' + encodeURIComponent(destinoActual()));
       return null;
     }
     return user;
   }
 
+  /* ===================== NAVEGACIÓN ===================== */
+
   function renderNav() {
     const menu = document.querySelector('.nav-inner .menu');
-    const navInner = document.querySelector('.nav-inner');
-    const contenedor = menu || navInner;
-    if (!contenedor || contenedor.querySelector('#nav-usuario')) return;
+    if (!menu) return;
+
+    const anterior = menu.querySelector('#nav-usuario');
+    if (anterior) anterior.remove();
 
     const user = getUser();
     const caja = document.createElement('div');
@@ -106,13 +369,14 @@
     caja.className = 'nav-usuario';
 
     if (user) {
-      const rol = isAdmin(user) ? 'Admin' : 'Cliente';
-      const panel = isAdmin(user)
+      const admin = isAdmin(user);
+      const rol = admin ? 'Admin' : 'Cliente';
+      const panel = admin
         ? '<a href="admin.html">Panel admin</a>'
-        : '<a href="index.html">Museo</a>';
+        : '<a href="cuenta.html">Mi cuenta</a>';
       caja.innerHTML =
         '<span class="usuario-nombre">' + esc(user.nombre) + '</span>' +
-        '<span class="badge-rol ' + (isAdmin(user) ? 'admin' : 'cliente') + '">' + rol + '</span>' +
+        '<span class="badge-rol ' + (admin ? 'admin' : 'cliente') + '">' + rol + '</span>' +
         panel +
         '<button type="button" class="btn-salir">Salir</button>';
       const salir = caja.querySelector('.btn-salir');
@@ -123,24 +387,39 @@
         });
       }
     } else {
-      caja.innerHTML = '<a href="login.html">Ingresar</a>';
+      caja.innerHTML = '<a class="nav-login" href="login.html">Iniciar sesión</a>';
     }
 
-    contenedor.appendChild(caja);
+    menu.appendChild(caja);
   }
 
   document.addEventListener('DOMContentLoaded', renderNav);
 
   window.MuseoAuth = {
     ADMIN_EMAIL: ADMIN_EMAIL,
+    MIN_PASSWORD: MIN_PASSWORD,
     getUser: getUser,
-    login: login,
+    registrar: registrar,
+    ingresar: ingresar,
     logout: logout,
     isAdmin: isAdmin,
     requireAdmin: requireAdmin,
     requireCliente: requireCliente,
     emailValido: emailValido,
     normalizarEmail: normalizarEmail,
-    renderNav: renderNav
+    getClientes: getClientes,
+    registrarCliente: registrarCliente,
+    getCredencial: getCredencial,
+    passwordValida: passwordValida,
+    leerRegistros: leerRegistros,
+    recordarRegistro: recordarRegistro,
+    actualizarRegistro: actualizarRegistro,
+    eliminarRegistro: eliminarRegistro,
+    leerCancelacionesAceptadas: leerCancelacionesAceptadas,
+    aceptarCancelacion: aceptarCancelacion,
+    limpiarRegistros: limpiarRegistros,
+    renderNav: renderNav,
+    registrarUsuarioSupabase: registrarUsuarioSupabase,
+    verificarUsuarioSupabase: verificarUsuarioSupabase
   };
 })();

@@ -430,6 +430,15 @@ dialog.dialogo-pieza .acciones{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:
 .ficha-datos{display:grid;grid-template-columns:auto 1fr;gap:.35rem .8rem;font-size:.92rem;margin:.7rem 0}
 .ficha-datos dt{font-family:"Cinzel",serif;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#6b5a3e}
 .ficha-datos dd{margin:0}
+.taller-resumen{background:#fbf3dc;border:2px solid #3d3225;border-radius:8px;padding:1.2rem;box-shadow:var(--sombra)}
+.taller-resumen p{margin:.35rem 0}
+.taller-resumen .ficha-datos{margin-top:.8rem}
+.pago-yape{background:#fff8e2;border:2px dashed var(--oro);border-radius:8px;padding:1rem 1.2rem;margin-top:1.2rem}
+.pago-yape h3{margin:0 0 .4rem;font-size:1.1rem}
+.pago-yape p{margin:0;text-align:left}
+.etiqueta-pago,.etiqueta-gratis{font-family:"Cinzel",serif;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:.45rem .7rem;border-radius:4px;margin-top:.8rem!important}
+.etiqueta-pago{background:#f3e2b0;border:1px solid var(--oro);color:#6b4a0e}
+.etiqueta-gratis{background:#e7f0e2;border:1px solid #6f8f5f;color:#3f5a34}
 
 .admin-resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin:1.2rem 0}
 .admin-stat{background:#fbf3dc;border:2px solid #3d3225;border-radius:8px;padding:1rem;text-align:center;box-shadow:var(--sombra)}

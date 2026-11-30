@@ -8,7 +8,7 @@ window.MUSEO_CONFIG = {
   apiUrl: '',
   nombreSitio: 'HA · Chincha Milenaria',
 
-  /* Supabase (formularios de donación y participación).
+  /* Supabase (donaciones e inscripciones a talleres).
      Copia la URL del proyecto y la anon/public key desde
      Supabase > Project Settings > API. La anon key es pública.
      Si se dejan vacías, los formularios funcionan en modo local. */

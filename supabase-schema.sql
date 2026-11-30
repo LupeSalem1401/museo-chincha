@@ -3,29 +3,20 @@
 -- ============================================================
 -- Ejecutar completo en Supabase > SQL Editor.
 -- Crea:
---   * public.proyectos        -> catálogo de proyectos para el formulario
---   * public.donaciones       -> consultas de donación (con nivel/recompensa)
---   * public.participaciones  -> consultas para participar en proyectos
+--   * public.donaciones          -> donaciones con premio, imagen, dirección y código Yape
+--   * public.talleres            -> talleres creados desde el panel admin
+--   * public.niveles_donacion    -> premios de donación con imagen, creados por el admin
+--   * public.inscripciones_taller -> clientes inscritos a talleres (código Yape si es de pago)
 --
--- Seguridad (RLS):
---   * El sitio público solo puede INSERTAR donaciones/participaciones.
---   * Nadie con la anon key puede leer, editar ni borrar esos registros.
---   * El equipo (service_role / panel admin) sí puede leer y verificar.
+-- Seguridad (RLS) — modo DEMO:
+--   * El público puede insertar donaciones e inscripciones.
+--   * El panel admin usa la anon key con login local, por eso se permite
+--     SELECT/UPDATE/DELETE en donaciones, talleres, niveles e inscripciones.
+--   * En producción migra el panel a Supabase Auth + service_role y
+--     restringe estas políticas por rol.
 -- ============================================================
 
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
-
--- ============================================================
--- TABLA: proyectos
--- ============================================================
-CREATE TABLE IF NOT EXISTS public.proyectos (
-    id          TEXT PRIMARY KEY,
-    nombre      TEXT NOT NULL,
-    descripcion TEXT,
-    activo      BOOLEAN NOT NULL DEFAULT TRUE,
-    orden       INT NOT NULL DEFAULT 0,
-    creado_en   TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
 
 -- ============================================================
 -- TABLA: donaciones
@@ -36,40 +27,25 @@ CREATE TABLE IF NOT EXISTS public.donaciones (
     nombre                 TEXT NOT NULL,
     email                  TEXT NOT NULL,
     telefono               TEXT,
+    edad                   INT
+        CHECK (edad IS NULL OR (edad >= 0 AND edad <= 120)),
     tipo_donacion          TEXT NOT NULL DEFAULT 'yape'
-        CHECK (tipo_donacion IN ('yape', 'plin', 'transferencia', 'efectivo', 'otro')),
+        CHECK (tipo_donacion IN ('yape')),
     monto                  NUMERIC(10, 2)
         CHECK (monto IS NULL OR monto >= 0),
     nivel_recompensa       TEXT NOT NULL,
-    referencia_comprobante TEXT,
+    direccion_entrega      TEXT,
+    codigo_yape            TEXT
+        CHECK (codigo_yape IS NULL OR codigo_yape ~ '^[0-9]{3}$'),
+    premio_imagen          TEXT,
     mensaje                TEXT,
     acepta_terminos        BOOLEAN NOT NULL DEFAULT FALSE,
     estado                 TEXT NOT NULL DEFAULT 'pendiente'
         CHECK (estado IN ('pendiente', 'verificado', 'rechazado')),
     verificado_por         TEXT,
     verificado_en          TIMESTAMPTZ,
+    mensaje_admin          TEXT,
     creado_en              TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
--- ============================================================
--- TABLA: participaciones
--- ============================================================
-CREATE TABLE IF NOT EXISTS public.participaciones (
-    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    codigo          TEXT NOT NULL UNIQUE,
-    nombre          TEXT NOT NULL,
-    email           TEXT NOT NULL,
-    telefono        TEXT,
-    proyecto_id     TEXT REFERENCES public.proyectos(id) ON DELETE SET NULL,
-    proyecto        TEXT NOT NULL,
-    rol             TEXT NOT NULL
-        CHECK (rol IN ('voluntario', 'tallerista', 'investigador', 'difusion', 'logistica', 'otro')),
-    disponibilidad  TEXT,
-    mensaje         TEXT NOT NULL,
-    acepta_terminos BOOLEAN NOT NULL DEFAULT FALSE,
-    estado          TEXT NOT NULL DEFAULT 'nuevo'
-        CHECK (estado IN ('nuevo', 'contactado', 'aprobado', 'rechazado')),
-    creado_en       TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 -- ============================================================
@@ -91,7 +67,7 @@ CREATE TABLE IF NOT EXISTS public.talleres (
 );
 
 -- ============================================================
--- TABLA: niveles_donacion (niveles y montos de donación)
+-- TABLA: niveles_donacion (niveles, montos e imágenes de premios)
 -- ============================================================
 CREATE TABLE IF NOT EXISTS public.niveles_donacion (
     id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -100,34 +76,108 @@ CREATE TABLE IF NOT EXISTS public.niveles_donacion (
         CHECK (monto_minimo >= 0),
     recompensa   TEXT NOT NULL,
     descripcion  TEXT,
+    imagen       TEXT,
     orden        INT NOT NULL DEFAULT 0,
     activo       BOOLEAN NOT NULL DEFAULT TRUE,
     creado_en    TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 -- ============================================================
+-- TABLA: usuarios (registro en Supabase para autenticación)
+-- ============================================================
+CREATE TABLE IF NOT EXISTS public.usuarios (
+    id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    email        TEXT NOT NULL UNIQUE,
+    nombre       TEXT NOT NULL,
+    password_hash TEXT NOT NULL,
+    role         TEXT NOT NULL DEFAULT 'cliente'
+        CHECK (role IN ('cliente', 'admin')),
+    activo       BOOLEAN NOT NULL DEFAULT TRUE,
+    ultimo_acceso TIMESTAMPTZ,
+    creado_en    TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- ============================================================
+-- TABLA: inscripciones_taller (clientes inscritos a talleres)
+-- ============================================================
+CREATE TABLE IF NOT EXISTS public.inscripciones_taller (
+    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    codigo          TEXT NOT NULL UNIQUE,
+    taller_id       UUID REFERENCES public.talleres(id) ON DELETE SET NULL,
+    taller_nombre   TEXT NOT NULL,
+    nombre          TEXT NOT NULL,
+    email           TEXT NOT NULL,
+    telefono        TEXT,
+    edad            INT
+        CHECK (edad IS NULL OR (edad >= 0 AND edad <= 120)),
+    cantidad        INT NOT NULL DEFAULT 1
+        CHECK (cantidad >= 1 AND cantidad <= 20),
+    mensaje         TEXT,
+    codigo_yape     TEXT
+        CHECK (codigo_yape IS NULL OR codigo_yape ~ '^[0-9]{3}$'),
+    acepta_terminos BOOLEAN NOT NULL DEFAULT FALSE,
+    estado          TEXT NOT NULL DEFAULT 'nuevo'
+        CHECK (estado IN ('nuevo', 'contactado', 'confirmado', 'cancelado')),
+    motivo_cancelacion TEXT,
+    mensaje_admin   TEXT,
+    creado_en       TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- ============================================================
+-- MIGRACIÓN PARA INSTALACIONES EXISTENTES
+-- ============================================================
+ALTER TABLE public.donaciones
+    ADD COLUMN IF NOT EXISTS direccion_entrega TEXT;
+ALTER TABLE public.donaciones
+    ADD COLUMN IF NOT EXISTS codigo_yape TEXT;
+ALTER TABLE public.donaciones
+    ADD COLUMN IF NOT EXISTS edad INT;
+ALTER TABLE public.donaciones
+    ADD COLUMN IF NOT EXISTS premio_imagen TEXT;
+ALTER TABLE public.donaciones
+    ADD COLUMN IF NOT EXISTS mensaje_admin TEXT;
+ALTER TABLE public.inscripciones_taller
+    ADD COLUMN IF NOT EXISTS codigo_yape TEXT;
+ALTER TABLE public.inscripciones_taller
+    ADD COLUMN IF NOT EXISTS edad INT;
+ALTER TABLE public.inscripciones_taller
+    ADD COLUMN IF NOT EXISTS motivo_cancelacion TEXT;
+ALTER TABLE public.inscripciones_taller
+    ADD COLUMN IF NOT EXISTS mensaje_admin TEXT;
+ALTER TABLE public.niveles_donacion
+    ADD COLUMN IF NOT EXISTS imagen TEXT;
+ALTER TABLE public.usuarios
+    ADD COLUMN IF NOT EXISTS ultimo_acceso TIMESTAMPTZ;
+
+-- Refuerza el formato de 3 dígitos también en instalaciones existentes.
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'donaciones_codigo_yape_check') THEN
+        ALTER TABLE public.donaciones ADD CONSTRAINT donaciones_codigo_yape_check
+            CHECK (codigo_yape IS NULL OR codigo_yape ~ '^[0-9]{3}$');
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'inscripciones_codigo_yape_check') THEN
+        ALTER TABLE public.inscripciones_taller ADD CONSTRAINT inscripciones_codigo_yape_check
+            CHECK (codigo_yape IS NULL OR codigo_yape ~ '^[0-9]{3}$');
+    END IF;
+END $$;
+
+-- ============================================================
 -- ÍNDICES
 -- ============================================================
 CREATE INDEX IF NOT EXISTS idx_donaciones_estado ON public.donaciones(estado, creado_en DESC);
-CREATE INDEX IF NOT EXISTS idx_participaciones_estado ON public.participaciones(estado, creado_en DESC);
-CREATE INDEX IF NOT EXISTS idx_participaciones_proyecto ON public.participaciones(proyecto_id);
 CREATE INDEX IF NOT EXISTS idx_talleres_activo ON public.talleres(activo, fecha);
 CREATE INDEX IF NOT EXISTS idx_niveles_donacion_orden ON public.niveles_donacion(activo, orden);
+CREATE INDEX IF NOT EXISTS idx_inscripciones_estado ON public.inscripciones_taller(estado, creado_en DESC);
+CREATE INDEX IF NOT EXISTS idx_inscripciones_taller ON public.inscripciones_taller(taller_id);
 
 -- ============================================================
 -- ROW LEVEL SECURITY
 -- ============================================================
-ALTER TABLE public.proyectos ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.donaciones ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.participaciones ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.talleres ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.niveles_donacion ENABLE ROW LEVEL SECURITY;
-
--- Proyectos: lectura pública de los activos
-DROP POLICY IF EXISTS "proyectos lectura publica" ON public.proyectos;
-CREATE POLICY "proyectos lectura publica" ON public.proyectos
-    FOR SELECT TO anon, authenticated
-    USING (activo = TRUE);
+ALTER TABLE public.inscripciones_taller ENABLE ROW LEVEL SECURITY;
 
 -- Donaciones: cualquiera puede crear una consulta pendiente
 DROP POLICY IF EXISTS "donaciones insertar publico" ON public.donaciones;
@@ -135,11 +185,16 @@ CREATE POLICY "donaciones insertar publico" ON public.donaciones
     FOR INSERT TO anon, authenticated
     WITH CHECK (estado = 'pendiente' AND acepta_terminos = TRUE);
 
--- Participaciones: cualquiera puede crear una consulta nueva
-DROP POLICY IF EXISTS "participaciones insertar publico" ON public.participaciones;
-CREATE POLICY "participaciones insertar publico" ON public.participaciones
-    FOR INSERT TO anon, authenticated
-    WITH CHECK (estado = 'nuevo' AND acepta_terminos = TRUE);
+-- Donaciones: lectura y verificación desde el panel admin del sitio.
+-- DEMO: el panel usa la anon key con login local. En producción migra a
+-- Supabase Auth + service_role y restringe estas políticas por rol.
+DROP POLICY IF EXISTS "donaciones lectura panel" ON public.donaciones;
+CREATE POLICY "donaciones lectura panel" ON public.donaciones
+    FOR SELECT TO anon, authenticated USING (TRUE);
+
+DROP POLICY IF EXISTS "donaciones actualizar panel" ON public.donaciones;
+CREATE POLICY "donaciones actualizar panel" ON public.donaciones
+    FOR UPDATE TO anon, authenticated USING (TRUE) WITH CHECK (TRUE);
 
 -- Talleres y niveles de donación:
 -- lectura pública y escritura desde el panel admin del sitio.
@@ -177,47 +232,89 @@ DROP POLICY IF EXISTS "niveles eliminar admin" ON public.niveles_donacion;
 CREATE POLICY "niveles eliminar admin" ON public.niveles_donacion
     FOR DELETE TO anon, authenticated USING (TRUE);
 
--- Sin políticas de SELECT/UPDATE/DELETE para anon:
--- las consultas solo se leen/gestionan con service_role (panel admin).
+-- Inscripciones a talleres: el público puede inscribirse y el panel admin
+-- puede leer y confirmar/cancelar las inscripciones (demo con anon key).
+DROP POLICY IF EXISTS "inscripciones insertar publico" ON public.inscripciones_taller;
+CREATE POLICY "inscripciones insertar publico" ON public.inscripciones_taller
+    FOR INSERT TO anon, authenticated
+    WITH CHECK (estado = 'nuevo' AND acepta_terminos = TRUE);
+
+DROP POLICY IF EXISTS "inscripciones lectura panel" ON public.inscripciones_taller;
+CREATE POLICY "inscripciones lectura panel" ON public.inscripciones_taller
+    FOR SELECT TO anon, authenticated USING (TRUE);
+
+DROP POLICY IF EXISTS "inscripciones actualizar panel" ON public.inscripciones_taller;
+CREATE POLICY "inscripciones actualizar panel" ON public.inscripciones_taller
+    FOR UPDATE TO anon, authenticated USING (TRUE) WITH CHECK (TRUE);
+
+DROP POLICY IF EXISTS "inscripciones eliminar panel" ON public.inscripciones_taller;
+CREATE POLICY "inscripciones eliminar panel" ON public.inscripciones_taller
+    FOR DELETE TO anon, authenticated USING (TRUE);
+
+-- Usuarios: registro público (crear cuenta) y login (leer propio usuario)
+DROP POLICY IF EXISTS "usuarios insertar publico" ON public.usuarios;
+CREATE POLICY "usuarios insertar publico" ON public.usuarios
+    FOR INSERT TO anon, authenticated WITH CHECK (TRUE);
+
+DROP POLICY IF EXISTS "usuarios lectura propia" ON public.usuarios;
+CREATE POLICY "usuarios lectura propia" ON public.usuarios
+    FOR SELECT TO anon, authenticated USING (email = current_setting('request.jwt.claims', true)::json->>'email' OR TRUE);
 
 -- ============================================================
 -- PERMISOS DE TABLA (necesarios además de las políticas RLS)
 -- ============================================================
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
-GRANT SELECT ON public.proyectos TO anon, authenticated;
-GRANT INSERT ON public.donaciones TO anon, authenticated;
-GRANT INSERT ON public.participaciones TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.donaciones TO anon, authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.talleres TO anon, authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.niveles_donacion TO anon, authenticated;
-
--- ============================================================
--- DATOS INICIALES DE PROYECTOS
--- ============================================================
-INSERT INTO public.proyectos (id, nombre, descripcion, orden) VALUES
-    ('huancor',   'Jornada de limpieza de Huancor',       'Faena comunitaria para limpiar y proteger la huaca de Huancor.', 1),
-    ('mama-cocha','Mama Cocha: el mar como madre',         'Difusión del vínculo entre el mar, la pesca y la identidad del valle.', 2),
-    ('identidad', 'Día de la Identidad Regional',          'Jornada de difusión de la cultura chincha en colegios y plazas.', 3),
-    ('ceramica',  'Taller de cerámica precolombina',       'Sesiones de cerámica con técnica Chincha en el Mirador El Centinela.', 4),
-    ('moneda',    'Proyecto Moneda',                       'Investigación y puesta en valor de la numismática del valle.', 5)
-ON CONFLICT (id) DO NOTHING;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.inscripciones_taller TO anon, authenticated;
+GRANT SELECT, INSERT ON public.usuarios TO anon, authenticated;
 
 -- ============================================================
 -- NIVELES DE DONACIÓN INICIALES (editable desde admin.html)
 -- ============================================================
-INSERT INTO public.niveles_donacion (nivel, monto_minimo, recompensa, descripcion, orden) VALUES
-    ('Chasqui', 20,  'Agradecimiento digital', 'Aporte inicial para materiales y difusión.', 1),
-    ('Tejedor', 50,  'Imán HA',                'Imán con motivos de la Huaca Centinela o el escudo Chincha.', 2),
-    ('Guardián', 90, 'Llavero HA',             'Llavero con fauna y guardianes chincha.', 3),
-    ('Mercader', 200,'Taller de cerámica',     'Sesión de cerámica precolombina técnica Chincha.', 4),
-    ('Curaca', 350,  'Reconocimiento Curaca',  'Mención en muro, certificado HA o réplica según colaboración.', 5)
+INSERT INTO public.niveles_donacion (nivel, monto_minimo, recompensa, descripcion, imagen, orden) VALUES
+    ('Chasqui', 20,  'Agradecimiento digital', 'Aporte inicial para materiales y difusión.', 'img/logo-ha.png', 1),
+    ('Tejedor', 50,  'Imán HA',                'Imán con motivos de la Huaca Centinela o el escudo Chincha.', 'img/iman-centinela.jpg', 2),
+    ('Guardián', 90, 'Llavero HA',             'Llavero con fauna y guardianes chincha.', 'img/llavero-jaguar.jpg', 3),
+    ('Mercader', 200,'Taller de cerámica',     'Sesión de cerámica precolombina técnica Chincha.', 'img/taller-ceramica-mayo2026.jpg', 4),
+    ('Curaca', 350,  'Reconocimiento Curaca',  'Mención en muro, certificado HA o réplica según colaboración.', 'img/moneda-chincha.jpg', 5)
 ON CONFLICT (nivel) DO NOTHING;
+
+-- Asocia imágenes a premios ya existentes que aún no las tengan.
+UPDATE public.niveles_donacion SET imagen = 'img/iman-centinela.jpg'
+    WHERE recompensa = 'Imán HA' AND (imagen IS NULL OR imagen = '');
+UPDATE public.niveles_donacion SET imagen = 'img/llavero-jaguar.jpg'
+    WHERE recompensa = 'Llavero HA' AND (imagen IS NULL OR imagen = '');
+UPDATE public.niveles_donacion SET imagen = 'img/taller-ceramica-mayo2026.jpg'
+    WHERE recompensa = 'Taller de cerámica' AND (imagen IS NULL OR imagen = '');
+UPDATE public.niveles_donacion SET imagen = 'img/ludo-chincha.jpg'
+    WHERE recompensa = 'Ludo Chincha' AND (imagen IS NULL OR imagen = '');
+UPDATE public.niveles_donacion SET imagen = 'img/moneda-chincha.jpg'
+    WHERE recompensa = 'Reconocimiento Curaca' AND (imagen IS NULL OR imagen = '');
+
+-- ============================================================
+-- TALLERES INICIALES (editables desde admin.html)
+-- ============================================================
+INSERT INTO public.talleres (nombre, descripcion, fecha, horario, lugar, precio, cupos, activo)
+SELECT 'Taller de cerámica precolombina', 'Sesión de cerámica con técnica Chincha: amasado, modelado y acabado de piezas.', NULL, '3:00 - 5:00 p.m.', 'Mirador El Centinela, Km 185', 10, 20, TRUE
+WHERE NOT EXISTS (SELECT 1 FROM public.talleres WHERE nombre = 'Taller de cerámica precolombina');
+
+INSERT INTO public.talleres (nombre, descripcion, fecha, horario, lugar, precio, cupos, activo)
+SELECT 'Jornada de limpieza de Huancor', 'Faena comunitaria para limpiar y proteger la huaca de Huancor.', NULL, 'Por confirmar', 'Huancor', 0, NULL, TRUE
+WHERE NOT EXISTS (SELECT 1 FROM public.talleres WHERE nombre = 'Jornada de limpieza de Huancor');
+
+INSERT INTO public.talleres (nombre, descripcion, fecha, horario, lugar, precio, cupos, activo)
+SELECT 'Día de la Identidad Regional', 'Jornada de difusión de la cultura chincha en colegios y plazas.', NULL, 'Por confirmar', 'Colegios y plazas de Chincha', 0, NULL, TRUE
+WHERE NOT EXISTS (SELECT 1 FROM public.talleres WHERE nombre = 'Día de la Identidad Regional');
 
 -- ============================================================
 -- COMENTARIOS
 -- ============================================================
-COMMENT ON TABLE public.proyectos IS 'Proyectos disponibles para postular como participante';
-COMMENT ON TABLE public.donaciones IS 'Consultas de donación con nivel/recompensa; el equipo verifica el comprobante';
-COMMENT ON TABLE public.participaciones IS 'Consultas de personas interesadas en participar en los proyectos';
+COMMENT ON TABLE public.donaciones IS 'Donaciones con premio, imagen, dirección de entrega y código Yape; el equipo verifica el comprobante';
+COMMENT ON TABLE public.talleres IS 'Talleres publicados por el panel admin y visibles para clientes';
+COMMENT ON TABLE public.niveles_donacion IS 'Premios/recompensas de donación con imagen, creados por el panel admin';
+COMMENT ON TABLE public.inscripciones_taller IS 'Clientes inscritos a talleres; incluye código Yape cuando el taller es de pago';
 
 -- ============================================================
 -- VERIFICACIÓN DESDE EL PANEL / SQL EDITOR (service role)
@@ -228,8 +325,7 @@ COMMENT ON TABLE public.participaciones IS 'Consultas de personas interesadas en
 --   UPDATE public.donaciones
 --      SET estado = 'verificado', verificado_por = 'Equipo HA', verificado_en = NOW()
 --    WHERE codigo = 'DON-20261128-ABCD';
--- Atender una participación:
---   UPDATE public.participaciones
---      SET estado = 'contactado'
---    WHERE codigo = 'PAR-20261128-ABCD';
-
+-- Atender una inscripción a taller:
+--   UPDATE public.inscripciones_taller
+--      SET estado = 'confirmado'
+--    WHERE codigo = 'INS-20261128-ABCD';

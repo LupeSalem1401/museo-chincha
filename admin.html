@@ -15,7 +15,7 @@
 <a class="logo" href="index.html"><img class="logo-img" src="img/logo-ha.png" alt="Logo HA"><span><strong>HA · CHINCHA MILENARIA</strong><span>Administración</span></span></a>
 <button class="btn-hamburguesa" type="button">☰</button>
 <div class="menu">
-<a href="index.html">Índice</a><a href="talleres.html">Talleres</a><a href="donaciones.html">Apoyar</a><a href="participar.html">Participar</a><a href="admin.html" class="activo">Admin</a>
+<a href="index.html">Índice</a><a href="talleres.html">Talleres</a><a href="donaciones.html">Apoyar</a><a href="admin.html" class="activo">Admin</a>
 </div>
 </div></nav>
 
@@ -45,12 +45,15 @@
 
 <div class="admin-tabs" role="tablist" aria-label="Secciones de administración">
 <button type="button" role="tab" data-vista="talleres" aria-selected="true">Talleres</button>
-<button type="button" role="tab" data-vista="donaciones" aria-selected="false">Niveles de donación</button>
+<button type="button" role="tab" data-vista="donaciones" aria-selected="false">Premios de donación</button>
+<button type="button" role="tab" data-vista="inscripciones" aria-selected="false">Inscripciones</button>
+<button type="button" role="tab" data-vista="donaciones-recibidas" aria-selected="false">Donaciones recibidas</button>
+<button type="button" role="tab" data-vista="usuarios" aria-selected="false">Usuarios</button>
 </div>
 
 <section id="vista-talleres" class="admin-vista" aria-live="polite">
 <h2 class="titulo-grande" style="font-size:clamp(1.5rem,3vw,2.1rem)">Nuevo taller</h2>
-<p class="fuente">Los talleres activos aparecen en la página pública de talleres.</p>
+<p class="fuente">Los talleres activos aparecen en la página pública de talleres. Los talleres con fecha ya pasada se retiran automáticamente y los cupos se descuentan según las inscripciones.</p>
 <form id="form-taller" class="formulario" novalidate>
 <div class="campo"><label for="taller-nombre">Nombre del taller</label><input id="taller-nombre" name="nombre" type="text" maxlength="140" required placeholder="Ej. Taller de cerámica Chincha"></div>
 <div class="campo"><label for="taller-descripcion">Descripción</label><textarea id="taller-descripcion" name="descripcion" rows="3" maxlength="600" placeholder="Qué se hará y a quién está dirigido"></textarea></div>
@@ -59,12 +62,13 @@
 <div class="campo"><label for="taller-lugar">Lugar</label><input id="taller-lugar" name="lugar" type="text" maxlength="140" placeholder="Ej. Mirador El Centinela"></div>
 <div class="campo"><label for="taller-precio">Precio (S/)</label><input id="taller-precio" name="precio" type="number" min="0" step="0.10" placeholder="Ej. 10"></div>
 <div class="campo"><label for="taller-cupos">Cupos</label><input id="taller-cupos" name="cupos" type="number" min="0" step="1" placeholder="Ej. 20"></div>
+<p class="fuente">Si el precio es mayor a 0, el cliente deberá registrar el código de Yape de 3 dígitos al inscribirse.</p>
 <div class="campo" style="display:flex;gap:.6rem;align-items:center"><input id="taller-activo" name="activo" type="checkbox" checked style="width:auto"><label for="taller-activo" style="text-transform:none;letter-spacing:0;font-family:inherit;margin:0">Publicar este taller</label></div>
 <button type="submit" class="btn btn-oro">Guardar taller</button>
 </form>
 
 <h2 class="titulo-grande" style="font-size:clamp(1.5rem,3vw,2.1rem);margin-top:2rem">Talleres registrados</h2>
-<div class="admin-tabla-wrap"><table class="admin-tabla"><thead><tr><th>Taller</th><th>Fecha / lugar</th><th>Precio</th><th>Cupos</th><th>Estado</th><th></th></tr></thead><tbody id="tabla-talleres"><tr><td colspan="6" class="vacio">Cargando…</td></tr></tbody></table></div>
+<div class="admin-tabla-wrap"><table class="admin-tabla"><thead><tr><th>Taller</th><th>Fecha / lugar</th><th>Precio</th><th>Cupos</th><th>Inscritos</th><th>Estado</th><th></th></tr></thead><tbody id="tabla-talleres"><tr><td colspan="7" class="vacio">Cargando…</td></tr></tbody></table></div>
 </section>
 
 <section id="vista-donaciones" class="admin-vista" hidden aria-live="polite">
@@ -74,6 +78,8 @@
 <div class="campo"><label for="nivel-nombre">Nivel</label><input id="nivel-nombre" name="nivel" type="text" maxlength="80" required placeholder="Ej. Curaca"></div>
 <div class="campo"><label for="nivel-monto">Monto mínimo (S/)</label><input id="nivel-monto" name="monto_minimo" type="number" min="0" step="0.10" required placeholder="Ej. 350"></div>
 <div class="campo"><label for="nivel-recompensa">Recompensa</label><input id="nivel-recompensa" name="recompensa" type="text" maxlength="140" required placeholder="Ej. Reconocimiento Curaca"></div>
+<div class="campo"><label for="nivel-imagen">Imagen del premio (ruta local o URL de la web)</label><input id="nivel-imagen" name="imagen" type="text" maxlength="300" placeholder="Ej. img/iman-centinela.jpg o https://sitio.com/foto.jpg"><p class="fuente" style="margin:.25rem 0 0">Pega la URL de una imagen publicada en la web o usa una ruta del proyecto.</p></div>
+<div id="nivel-imagen-preview" class="admin-imagen-preview" hidden><img src="" alt="Vista previa de la imagen del premio"><span class="fuente">Vista previa</span></div>
 <div class="campo"><label for="nivel-descripcion">Descripción</label><textarea id="nivel-descripcion" name="descripcion" rows="3" maxlength="500" placeholder="Detalle de la recompensa"></textarea></div>
 <div class="campo"><label for="nivel-orden">Orden</label><input id="nivel-orden" name="orden" type="number" min="0" step="1" placeholder="Ej. 1"></div>
 <div class="campo" style="display:flex;gap:.6rem;align-items:center"><input id="nivel-activo" name="activo" type="checkbox" checked style="width:auto"><label for="nivel-activo" style="text-transform:none;letter-spacing:0;font-family:inherit;margin:0">Publicar este nivel</label></div>
@@ -82,6 +88,25 @@
 
 <h2 class="titulo-grande" style="font-size:clamp(1.5rem,3vw,2.1rem);margin-top:2rem">Niveles registrados</h2>
 <div class="admin-tabla-wrap"><table class="admin-tabla"><thead><tr><th>Nivel</th><th>Monto mínimo</th><th>Recompensa</th><th>Orden</th><th>Estado</th><th></th></tr></thead><tbody id="tabla-niveles"><tr><td colspan="6" class="vacio">Cargando…</td></tr></tbody></table></div>
+</section>
+
+<section id="vista-inscripciones" class="admin-vista" hidden aria-live="polite">
+<h2 class="titulo-grande" style="font-size:clamp(1.5rem,3vw,2.1rem)">Inscripciones a talleres</h2>
+<p class="fuente">Clientes que se inscribieron a los talleres. El código Yape y la edad aparecen bajo el contacto. Confirma o cancela cada inscripción; al cancelar debes indicar el motivo y el cliente lo verá en su perfil.</p>
+<p id="resumen-inscripciones" class="fuente" aria-live="polite"></p>
+<div class="admin-tabla-wrap"><table class="admin-tabla"><thead><tr><th>Código</th><th>Cliente</th><th>Taller</th><th>Personas</th><th>Contacto</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="tabla-inscripciones"><tr><td colspan="7" class="vacio">Cargando…</td></tr></tbody></table></div>
+</section>
+
+<section id="vista-donaciones-recibidas" class="admin-vista" hidden aria-live="polite">
+<h2 class="titulo-grande" style="font-size:clamp(1.5rem,3vw,2.1rem)">Donaciones recibidas</h2>
+<p class="fuente">Verifica el código de Yape, la imagen del premio y coordina la entrega en la dirección indicada por el cliente.</p>
+<div class="admin-tabla-wrap"><table class="admin-tabla"><thead><tr><th>Código</th><th>Donante</th><th>Monto</th><th>Premio</th><th>Dirección de entrega</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="tabla-donaciones"><tr><td colspan="7" class="vacio">Cargando…</td></tr></tbody></table></div>
+</section>
+
+<section id="vista-usuarios" class="admin-vista" hidden aria-live="polite">
+<h2 class="titulo-grande" style="font-size:clamp(1.5rem,3vw,2.1rem)">Usuarios registrados</h2>
+<p class="fuente">Lista de personas que han iniciado sesión. Puedes otorgar o revocar acceso de administrador.</p>
+<div class="admin-tabla-wrap"><table class="admin-tabla"><thead><tr><th>Email</th><th>Nombre</th><th>Rol</th><th>Último acceso</th><th>Registrado el</th><th>Acciones</th></tr></thead><tbody id="tabla-usuarios"><tr><td colspan="6" class="vacio">Cargando…</td></tr></tbody></table></div>
 </section>
 </section>
 </main>
