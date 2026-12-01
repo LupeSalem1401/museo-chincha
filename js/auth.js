@@ -199,23 +199,32 @@
 
   async function registrarUsuarioSupabase(email, nombre, passwordHash) {
     const sb = window.MuseoSupabase;
-    if (!sb || !sb.disponible()) return { ok: true }; // Si no hay Supabase, continuar solo local
+    if (!sb || !sb.disponible()) {
+      console.log('registrarUsuarioSupabase: Supabase no disponible');
+      return { ok: true };
+    }
     try {
       const cliente = sb.getCliente();
-      if (!cliente) return { ok: true };
+      if (!cliente) {
+        console.log('registrarUsuarioSupabase: cliente null');
+        return { ok: true };
+      }
+      console.log('registrarUsuarioSupabase: inserting user', email);
       const { error } = await cliente
         .from('usuarios')
         .insert({ email: email, nombre: nombre, password_hash: passwordHash, role: email === ADMIN_EMAIL ? 'admin' : 'cliente' });
+      console.log('registrarUsuarioSupabase: result', { error });
       if (error) {
         if (/duplicate key|unique/i.test(String(error.message))) {
           return { ok: false, error: 'Ese correo ya está registrado en Supabase.' };
         }
-        console.warn('No se pudo registrar en Supabase:', error.message);
+        console.error('No se pudo registrar en Supabase:', error);
+        return { ok: false, error: 'Error en Supabase: ' + error.message };
       }
       return { ok: true };
     } catch (error) {
-      console.warn('Error registrando en Supabase:', error);
-      return { ok: true }; // No bloquear si falla Supabase
+      console.error('Error registrando en Supabase:', error);
+      return { ok: false, error: 'Excepción: ' + error.message };
     }
   }
 
