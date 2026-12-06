@@ -226,18 +226,17 @@
       console.log('registrarUsuarioSupabase: result', { error });
       if (error) {
         if (/duplicate key|unique/i.test(String(error.message))) {
-          if (email === ADMIN_EMAIL) {
-            // Si la cuenta admin ya existe, se intenta actualizar su contraseña.
-            // Si el permiso de Supabase lo impide, se continúa con el registro local
-            // para que el administrador pueda ingresar con su nueva contraseña.
-            const { error: updateError } = await cliente
-              .from('usuarios')
-              .update({ nombre: nombre, password_hash: passwordHash, role: 'admin' })
-              .eq('email', email);
-            if (updateError) console.warn('No se pudo actualizar la cuenta admin en Supabase:', updateError.message);
-            return { ok: true };
-          }
-          return { ok: false, error: 'Ese correo ya está registrado en Supabase.' };
+          // Si el correo ya existe, actualizamos su contraseña en vez de
+          // rechazar el registro. Así el usuario siempre puede crear o
+          // cambiar su contraseña y entrar.
+          const cambios = { nombre: nombre, password_hash: passwordHash };
+          if (email === ADMIN_EMAIL) cambios.role = 'admin';
+          const { error: updateError } = await cliente
+            .from('usuarios')
+            .update(cambios)
+            .eq('email', email);
+          if (updateError) console.warn('No se pudo actualizar la cuenta en Supabase:', updateError.message);
+          return { ok: true };
         }
         console.error('No se pudo registrar en Supabase:', error);
         return { ok: false, error: 'Error en Supabase: ' + error.message };
