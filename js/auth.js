@@ -13,7 +13,7 @@
   const CLAVE_REGISTROS = 'museo_registros_v1';
   const CLAVE_CANCELACIONES = 'museo_cancelaciones_aceptadas_v1';
   const CLAVE_CREDENCIALES = 'museo_credenciales_v1';
-  const MIN_PASSWORD = 8;
+  const MIN_PASSWORD = 6;
 
   function normalizarEmail(valor) {
     return String(valor || '').trim().toLowerCase();
@@ -197,17 +197,13 @@
     return passwordFuerte(password) === null;
   }
 
-  /* Contraseña fuerte: mínimo 8 caracteres con minúscula, mayúscula,
-     número y símbolo. Devuelve el motivo del error o null si es válida. */
+  /* Contraseña: solo se exige una longitud mínima. El usuario elige
+     libremente su contraseña, sin requisitos de símbolos ni mayúsculas. */
   function passwordFuerte(password) {
     const texto = String(password || '');
     if (texto.length < MIN_PASSWORD) {
       return 'La contraseña debe tener al menos ' + MIN_PASSWORD + ' caracteres.';
     }
-    if (!/[a-z]/.test(texto)) return 'La contraseña debe incluir al menos una letra minúscula.';
-    if (!/[A-Z]/.test(texto)) return 'La contraseña debe incluir al menos una letra mayúscula.';
-    if (!/[0-9]/.test(texto)) return 'La contraseña debe incluir al menos un número.';
-    if (!/[^A-Za-z0-9]/.test(texto)) return 'La contraseña debe incluir al menos un símbolo (por ejemplo: ! @ # $).';
     return null;
   }
 
@@ -317,8 +313,7 @@
     const fuerza = passwordFuerte(password);
     if (fuerza) return { ok: false, error: fuerza };
     if (password !== confirmar) return { ok: false, error: 'Las contraseñas no coinciden.' };
-    if (getCredencial(email)) return { ok: false, error: 'Ese correo ya está registrado localmente. Inicia sesión con tu contraseña.' };
-    
+
     const passwordHash = await hashPassword(password);
     
     // Registrar en Supabase
