@@ -13,7 +13,7 @@
   const CLAVE_REGISTROS = 'museo_registros_v1';
   const CLAVE_CANCELACIONES = 'museo_cancelaciones_aceptadas_v1';
   const CLAVE_CREDENCIALES = 'museo_credenciales_v1';
-  const MIN_PASSWORD = 6;
+  const MIN_PASSWORD = 8;
 
   function normalizarEmail(valor) {
     return String(valor || '').trim().toLowerCase();
@@ -194,7 +194,21 @@
   }
 
   function passwordValida(password) {
-    return String(password || '').length >= MIN_PASSWORD;
+    return passwordFuerte(password) === null;
+  }
+
+  /* Contraseña fuerte: mínimo 8 caracteres con minúscula, mayúscula,
+     número y símbolo. Devuelve el motivo del error o null si es válida. */
+  function passwordFuerte(password) {
+    const texto = String(password || '');
+    if (texto.length < MIN_PASSWORD) {
+      return 'La contraseña debe tener al menos ' + MIN_PASSWORD + ' caracteres.';
+    }
+    if (!/[a-z]/.test(texto)) return 'La contraseña debe incluir al menos una letra minúscula.';
+    if (!/[A-Z]/.test(texto)) return 'La contraseña debe incluir al menos una letra mayúscula.';
+    if (!/[0-9]/.test(texto)) return 'La contraseña debe incluir al menos un número.';
+    if (!/[^A-Za-z0-9]/.test(texto)) return 'La contraseña debe incluir al menos un símbolo (por ejemplo: ! @ # $).';
+    return null;
   }
 
   async function registrarUsuarioSupabase(email, nombre, passwordHash) {
@@ -300,7 +314,8 @@
     const confirmar = String((datos && datos.confirmar) || '');
     if (nombre.length < 2) return { ok: false, error: 'Escribe tu nombre (mínimo 2 letras).' };
     if (!emailValido(email)) return { ok: false, error: 'Escribe un correo válido.' };
-    if (!passwordValida(password)) return { ok: false, error: 'La contraseña debe tener al menos ' + MIN_PASSWORD + ' caracteres.' };
+    const fuerza = passwordFuerte(password);
+    if (fuerza) return { ok: false, error: fuerza };
     if (password !== confirmar) return { ok: false, error: 'Las contraseñas no coinciden.' };
     if (getCredencial(email)) return { ok: false, error: 'Ese correo ya está registrado localmente. Inicia sesión con tu contraseña.' };
     
@@ -322,34 +337,34 @@
     if (!password) return { ok: false, error: 'Escribe tu contraseña.' };
 
     const passwordHash = await hashPassword(password);
-    
-    // Verificar en Supabase primero
-    const supabaseResult = await verificarUsuarioSupabase(email, passwordHash);
-    if (!supabaseResult.ok) {
-      // El administrador puede volver a registrar su contraseña: si la credencial
-      // local coincide, se permite el ingreso aunque Supabase tenga un hash anterior.
-      const credencialAdmin = getCredencial(email);
-      const esAdminLocal = email === ADMIN_EMAIL && credencialAdmin && credencialAdmin.hash === passwordHash;
-      if (!esAdminLocal) return supabaseResult;
-    }
-    
-    // Verificar localmente (compatibilidad con cuentas existentes)
     const credencial = getCredencial(email);
-    if (!credencial) {
-      const cliente = getClientes().find((c) => normalizarEmail(c.email) === email);
-      const esAdmin = email === ADMIN_EMAIL;
-      if (!cliente && !esAdmin && !supabaseResult.usuario) {
-        return { ok: false, error: 'No existe una cuenta con ese correo. Regístrate primero.' };
+    const cliente = getClientes().find((c) => normalizarEmail(c.email) === email);
+    const esAdmin = email === ADMIN_EMAIL;
+
+    // La credencial guardada en este navegador es la fuente de verdad: así el
+    // acceso (sobre todo el del administrador) no se bloquea si Supabase
+    // conserva un hash antiguo de la contraseña.
+    if (credencial) {
+      if (credencial.hash !== passwordHash) {
+        return { ok: false, error: 'Contraseña incorrecta. Inténtalo de nuevo.' };
       }
-      if (!passwordValida(password)) return { ok: false, error: 'La contraseña debe tener al menos ' + MIN_PASSWORD + ' caracteres.' };
-      guardarCredencial(email, passwordHash, cliente ? cliente.nombre : (supabaseResult.usuario ? supabaseResult.usuario.nombre : ''));
-    } else if (credencial.hash !== passwordHash) {
-      return { ok: false, error: 'Contraseña incorrecta. Inténtalo de nuevo.' };
+      const nombreUsuario = credencial.nombre || (cliente ? cliente.nombre : '') || (esAdmin ? 'Equipo' : '');
+      if (esAdmin) {
+        // Mantener sincronizada la cuenta admin en Supabase sin bloquear el acceso.
+        registrarUsuarioSupabase(email, nombreUsuario, passwordHash).catch(() => {});
+      }
+      return iniciarSesion(nombreUsuario, email, cliente ? cliente.registradoEn : null);
     }
 
-    const actual = getCredencial(email) || credencial || {};
-    const cliente = getClientes().find((c) => normalizarEmail(c.email) === email);
-    const nombreUsuario = cliente ? cliente.nombre : (actual.nombre || (supabaseResult.usuario ? supabaseResult.usuario.nombre : ''));
+    // Sin credencial local: verificar la cuenta en Supabase.
+    const supabaseResult = await verificarUsuarioSupabase(email, passwordHash);
+    if (!supabaseResult.ok) return supabaseResult;
+    if (!supabaseResult.usuario) {
+      return { ok: false, error: 'No existe una cuenta con ese correo en este navegador. Regístrate primero.' };
+    }
+
+    const nombreUsuario = supabaseResult.usuario.nombre || (cliente ? cliente.nombre : '');
+    guardarCredencial(email, passwordHash, nombreUsuario);
     return iniciarSesion(nombreUsuario, email, cliente ? cliente.registradoEn : null);
   }
 
@@ -464,6 +479,7 @@
     registrarCliente: registrarCliente,
     getCredencial: getCredencial,
     passwordValida: passwordValida,
+    passwordFuerte: passwordFuerte,
     leerRegistros: leerRegistros,
     recordarRegistro: recordarRegistro,
     actualizarRegistro: actualizarRegistro,

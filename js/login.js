@@ -28,7 +28,7 @@
     if (botonEnviar) botonEnviar.textContent = registrando ? 'Crear cuenta' : 'Ingresar';
     if (ayuda) {
       ayuda.innerHTML = registrando
-        ? 'Crea tu cuenta con nombre, correo y una contraseña de al menos 6 caracteres. La contraseña se guarda cifrada (hash SHA-256) en este navegador como demostración.'
+        ? 'Crea tu cuenta con nombre, correo y una contraseña fuerte: mínimo 8 caracteres con mayúscula, minúscula, número y símbolo. Se guarda cifrada (hash SHA-256) en este navegador como demostración.'
         : 'Ingresa con el correo y la contraseña con los que te registraste. Si aún no tienes cuenta, pulsa <strong>Registrarme</strong>.';
     }
     botonesModo.forEach((b) => {
