@@ -530,9 +530,15 @@
   }
 
   function modoLocal(form, resumen, html) {
-    const texto = encodeURIComponent(resumen);
     mostrarAviso(form, 'pendiente', html +
-      '<div class="acciones"><a class="btn btn-oro" target="_blank" rel="noopener noreferrer" href="https://wa.me/51928312588?text=' + texto + '">Coordinar por WhatsApp</a></div>');
+      '<div class="acciones"><button type="button" class="btn btn-piedra" data-copiar-consulta>Copiar consulta</button></div>');
+    const boton = form.querySelector('[data-copiar-consulta]');
+    if (boton) {
+      boton.addEventListener('click', () => {
+        navigator.clipboard?.writeText(resumen);
+        avisar('Consulta copiada al portapapeles.', 'ok');
+      });
+    }
     avisar('Modo local: la consulta no se guardó.', 'pendiente');
   }
 
@@ -649,7 +655,7 @@
       if (boton) { boton.disabled = true; boton.dataset.texto = boton.textContent; boton.textContent = 'Enviando…'; }
 
       if (!disponible()) {
-        modoLocal(form, resumenDonacion(datos), '<strong>Modo local: la consulta no se envió ni se guardó.</strong> ' + motivoNoDisponible() + '. También puedes coordinar por WhatsApp. El equipo verificará tu comprobante.');
+        modoLocal(form, resumenDonacion(datos), '<strong>Modo local: la consulta no se envió ni se guardó.</strong> ' + motivoNoDisponible() + '. Guarda tu comprobante y conserva esta consulta. El equipo verificará tu comprobante.');
         if (boton) { boton.disabled = false; boton.textContent = boton.dataset.texto || 'Enviar consulta'; }
         return;
       }

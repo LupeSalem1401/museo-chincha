@@ -669,7 +669,7 @@
           }
         } else {
           const resumen = 'Solicitud de taller: ' + taller.nombre + '\nNombre: ' + datos.nombre + '\nCorreo: ' + datos.email + '\nTeléfono: ' + datos.telefono + '\nCantidad: ' + (datos.cantidad || 1) + '\nNotas: ' + (datos.notas || '');
-          mostrarAviso(form, 'pendiente', '<strong>Modo local: la solicitud no se envió ni se guardó en un servidor.</strong> Puedes copiarla y coordinar por WhatsApp. No hay cupo confirmado todavía.<div class="acciones"><a class="btn btn-oro" target="_blank" rel="noopener noreferrer" href="https://wa.me/51981794511?text=' + encodeURIComponent(resumen) + '">Coordinar por WhatsApp</a><button type="button" class="btn btn-piedra" data-copiar="' + esc(resumen) + '">Copiar solicitud</button></div>');
+          mostrarAviso(form, 'pendiente', '<strong>Modo local: la solicitud no se envió ni se guardó en un servidor.</strong> Puedes copiarla para enviarla al equipo. No hay cupo confirmado todavía.<div class="acciones"><button type="button" class="btn btn-piedra" data-copiar="' + esc(resumen) + '">Copiar solicitud</button></div>');
           const copiar = form.querySelector('[data-copiar]');
           if (copiar) copiar.addEventListener('click', () => { navigator.clipboard?.writeText(copiar.dataset.copiar); UI.toast('Solicitud copiada al portapapeles.', 'ok'); });
         }
@@ -687,7 +687,7 @@
         });
         if (!valido) return;
         if (!API.tieneApi()) {
-          mostrarAviso(consulta, 'pendiente', '<strong>La consulta de estado requiere la API.</strong> En modo local no existe un servidor donde buscar tu solicitud. Usa el WhatsApp del museo para coordinar.');
+          mostrarAviso(consulta, 'pendiente', '<strong>La consulta de estado requiere la API.</strong> En modo local no existe un servidor donde buscar tu solicitud. Usa el formulario de consulta de esta página para coordinar.');
           return;
         }
         try {
@@ -820,7 +820,7 @@
         } else {
           const lineas = items.map((i) => { const p = D.productos.find((x) => x.id === i.id); return '- ' + (p ? p.nombre : i.id) + ' × ' + i.cantidad; }).join('\n');
           const texto = 'Solicitud de pedido — Tienda HA\n' + lineas + '\nNombre: ' + datos.nombre + '\nCorreo: ' + datos.email + '\nTeléfono: ' + datos.telefono + '\nNotas: ' + (datos.notas || '');
-          mostrarAviso(formPedido, 'pendiente', '<strong>Modo local: el pedido no se envió ni se guardó en un servidor.</strong> Los precios no están confirmados. Coordina con el equipo para completar la compra.<div class="acciones"><a class="btn btn-oro" target="_blank" rel="noopener noreferrer" href="https://wa.me/51981794511?text=' + encodeURIComponent(texto) + '">Coordinar por WhatsApp</a><button type="button" class="btn btn-piedra" data-copiar-pedido>Copiar pedido</button></div>');
+          mostrarAviso(formPedido, 'pendiente', '<strong>Modo local: el pedido no se envió ni se guardó en un servidor.</strong> Los precios no están confirmados. Copia el pedido para enviarlo al equipo y completar la compra.<div class="acciones"><button type="button" class="btn btn-piedra" data-copiar-pedido>Copiar pedido</button></div>');
           const copiar = formPedido.querySelector('[data-copiar-pedido]');
           if (copiar) copiar.addEventListener('click', () => { navigator.clipboard?.writeText(texto); UI.toast('Pedido copiado.', 'ok'); });
         }
@@ -933,7 +933,9 @@
           }
         } else {
           const texto = 'Interés en colaborar — HA\nProyecto: ' + datos.proyecto + '\nNombre: ' + datos.nombre + '\nCorreo: ' + datos.email + '\nMensaje: ' + datos.mensaje;
-          mostrarAviso(form, 'pendiente', '<strong>Modo local: no se envió ni se guardó.</strong> Coordina directamente con el equipo. No se simula una donación ni un registro en servidor.<div class="acciones"><a class="btn btn-oro" target="_blank" rel="noopener noreferrer" href="https://wa.me/51981794511?text=' + encodeURIComponent(texto) + '">Coordinar por WhatsApp</a></div>');
+          mostrarAviso(form, 'pendiente', '<strong>Modo local: no se envió ni se guardó.</strong> Copia el mensaje para enviarlo al equipo. No se simula una donación ni un registro en servidor.<div class="acciones"><button type="button" class="btn btn-piedra" data-copiar-interes>Copiar mensaje</button></div>');
+          const copiar = form.querySelector('[data-copiar-interes]');
+          if (copiar) copiar.addEventListener('click', () => { navigator.clipboard?.writeText(texto); UI.toast('Mensaje copiado.', 'ok'); });
         }
       });
     }

@@ -182,7 +182,7 @@
     },
     {
       claves: ['precio', 'costo', 'cuanto cuesta', 'cuánto cuesta', 'horario', 'cupo', 'cupos', 'fecha'],
-      respuesta: 'No puedo confirmar precios, fechas ni cupos que no estén publicados. El proyecto solo indica un costo habitual de S/ 10 para el taller de cerámica y una convocatoria histórica de mayo de 2026. Para una fecha vigente, coordina al 928312588. No mostraré una confirmación que el servidor no haya registrado.',
+      respuesta: 'No puedo confirmar precios, fechas ni cupos que no estén publicados. El proyecto solo indica un costo habitual de S/ 10 para el taller de cerámica y una convocatoria histórica de mayo de 2026. Para una fecha vigente, revisa el formulario de inscripción en la página de talleres. No mostraré una confirmación que el servidor no haya registrado.',
       enlaces: [['Talleres', 'talleres.html'], ['Contacto del Mirador', 'mirador.html']]
     },
     {

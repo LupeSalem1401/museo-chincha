@@ -138,7 +138,7 @@
     }
     if (!sb || !sb.disponible()) {
       if (titulo) titulo.textContent = 'No se pudo cargar el taller';
-      if (resumen) resumen.innerHTML = '<p>La conexión con Supabase no está disponible. Intenta más tarde o coordina por WhatsApp al <strong>928 312 588</strong>.</p>';
+      if (resumen) resumen.innerHTML = '<p>La conexión con Supabase no está disponible. Intenta más tarde o envía tu consulta desde el <a href="talleres.html#inscripcion">formulario de talleres</a>.</p>';
       form.hidden = true;
       return;
     }

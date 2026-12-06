@@ -79,8 +79,8 @@
         '<div class="aviso error" role="status"><div>' +
           '<strong>Solicitud cancelada.</strong> Motivo: ' + esc(motivo) + '. ' +
           (msgAdmin ? '<br><strong>Mensaje del equipo:</strong> ' + esc(msgAdmin) + '. ' : '') +
-          'Si fue una confusión, comunícate al <a href="https://wa.me/51928312588" target="_blank" rel="noopener">928 312 588</a> (Yape). ' +
-          'Al aceptar, esta solicitud se quitará de tu perfil y solo coordinarás por teléfono.' +
+          'Si fue una confusión, envía tu consulta desde el <a href="talleres.html#inscripcion">formulario de inscripción</a>. ' +
+          'Al aceptar, esta solicitud se quitará de tu perfil.' +
           aceptar +
         '</div></div>';
     } else if (inscripcion && estado === 'confirmado') {
@@ -94,7 +94,7 @@
       bloqueEstado =
         '<div class="aviso pendiente" role="status"><div>' +
           '<strong>Pendiente de confirmación.</strong> El equipo revisará tu inscripción y te contactará. ' +
-          'Puedes adelantar tu coordinación al <a href="https://wa.me/51928312588" target="_blank" rel="noopener">928 312 588</a>.' +
+          'Puedes revisar el estado aquí en Mi cuenta.' +
         '</div></div>';
     } else if (!inscripcion && (estado === 'verificado' || estado === 'rechazado')) {
       const estadoTexto = estado === 'verificado' ? 'verificada' : 'rechazada';
@@ -103,8 +103,8 @@
           '<strong>Donación ' + estadoTexto + '.</strong> ' +
           (msgAdmin ? '<br><strong>Mensaje del equipo:</strong> ' + esc(msgAdmin) + '. ' : '') +
           (estado === 'verificado'
-            ? 'Tu premio se entregará en la dirección indicada. Coordina la entrega al <a href="https://wa.me/51928312588" target="_blank" rel="noopener">928 312 588</a>.'
-            : 'Si tienes dudas, comunícate al <a href="https://wa.me/51928312588" target="_blank" rel="noopener">928 312 588</a>.') +
+            ? 'Tu premio se entregará en la dirección indicada. El equipo coordinará la entrega contigo.'
+            : 'Si tienes dudas, envía tu consulta desde el <a href="donaciones.html#formulario">formulario de donación</a>.') +
         '</div></div>';
     } else if (!inscripcion) {
       bloqueEstado =
@@ -258,7 +258,7 @@
         auth.aceptarCancelacion(codigo);
         auth.eliminarRegistro(codigo);
         if (window.MuseoUI && typeof window.MuseoUI.toast === 'function') {
-          window.MuseoUI.toast('Solicitud retirada de tu perfil. Coordina por teléfono.', 'ok');
+          window.MuseoUI.toast('Solicitud retirada de tu perfil.', 'ok');
         }
         render();
       });

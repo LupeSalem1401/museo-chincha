@@ -436,6 +436,11 @@ dialog.dialogo-pieza .acciones{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:
 .pago-yape{background:#fff8e2;border:2px dashed var(--oro);border-radius:8px;padding:1rem 1.2rem;margin-top:1.2rem}
 .pago-yape h3{margin:0 0 .4rem;font-size:1.1rem}
 .pago-yape p{margin:0;text-align:left}
+.yape-pago{display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap;background:#fff8e2;border:2px dashed var(--oro);border-radius:8px;padding:1rem 1.2rem;margin:1.2rem 0}
+.yape-pago img{width:170px;max-width:100%;height:auto;border-radius:6px;border:2px solid var(--oro);background:#fff;flex:0 0 auto}
+.yape-pago div{flex:1 1 230px;min-width:200px}
+.yape-pago strong{font-family:"Cinzel",serif;letter-spacing:.05em}
+.yape-pago p{margin:.25rem 0 0;text-align:left}
 .etiqueta-pago,.etiqueta-gratis{font-family:"Cinzel",serif;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:.45rem .7rem;border-radius:4px;margin-top:.8rem!important}
 .etiqueta-pago{background:#f3e2b0;border:1px solid var(--oro);color:#6b4a0e}
 .etiqueta-gratis{background:#e7f0e2;border:1px solid #6f8f5f;color:#3f5a34}
