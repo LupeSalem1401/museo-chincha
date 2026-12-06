@@ -173,7 +173,7 @@
     {
       claves: ['paracas', 'topara', 'topará', 'nazca', 'diferencias', 'diferencia'],
       respuesta: 'En el relato del museo: Paracas (800–100 a.C.) destaca por plataformas como Cerro del Gentil, textiles bordados y trepanaciones. Topará (200 a.C.–100 d.C.) nace en la quebrada entre Chincha y Pisco y actúa como puente, con cerámica Jahuay y Chongos. Nazca (100–700 d.C.) marca la frontera norte con geoglifos en Pampa de Ñoco y cerámica polícroma. Son procesos con períodos que pueden superponerse, no una secuencia perfectamente separada.',
-      enlaces: [['Salas del valle', 'index.html#salas'], ['Línea de tiempo', 'linea-tiempo.html']]
+      enlaces: [['Salas del valle', 'indice.html#salas'], ['Línea de tiempo', 'linea-tiempo.html']]
     },
     {
       claves: ['talleres', 'taller', 'ceramica', 'cerámica', 'actividades educativas', 'reserva'],
@@ -203,7 +203,7 @@
     {
       claves: ['mapa', 'sitio', 'sitios', 'huancor', 'donde queda', 'dónde queda', 'ubicacion', 'ubicación'],
       respuesta: 'El mapa incluye solo La Centinela con coordenada verificada. Huancor, Tambo de Mora, el Mirador, Cerro del Gentil, Jahuay y Pampa de Ñoco aparecen como fichas, pero sin marcador porque el proyecto no ofrece una coordenada exacta verificada. Así evitamos inventar ubicaciones. En cada ficha hay enlaces de indicaciones cuando corresponde.',
-      enlaces: [['Mapa arqueológico', 'mapa.html'], ['Salas y sitios', 'index.html#sitios']]
+      enlaces: [['Mapa arqueológico', 'mapa.html'], ['Salas y sitios', 'indice.html#sitios']]
     },
     {
       claves: ['donacion', 'donación', 'donar', 'apoyar', 'conservacion', 'conservación', 'proyecto'],
@@ -213,7 +213,7 @@
     {
       claves: ['juego', 'quiz', 'preguntas', 'cuanto sabes', 'cuánto sabes', 'aprender'],
       respuesta: '“¿Cuánto sabes de Chincha?” es un cuestionario local con preguntas sobre las cinco culturas. Muestra el progreso, da retroalimentación después de responder y una explicación. El modo actual no guarda resultados en un servidor; cuando la API esté configurada, los intentos podrán registrarse.',
-      enlaces: [['Jugar ahora', 'juego.html'], ['Salas del valle', 'index.html#salas']]
+      enlaces: [['Jugar ahora', 'juego.html'], ['Salas del valle', 'indice.html#salas']]
     },
     {
       claves: ['opinion', 'opinión', 'comentario', 'libro de visitas', 'reseña'],
@@ -223,7 +223,7 @@
     {
       claves: ['hola', 'buenos dias', 'buenas tardes', 'buenas noches', 'que puedes hacer', 'qué puedes hacer'],
       respuesta: 'Soy el asistente educativo del museo. Puedo orientarte sobre las culturas Paracas, Topará, Nazca, Chincha e Inca, La Centinela, Tambo de Mora, el Mirador, talleres, tienda, cuento, mapa y proyectos de conservación. Si una pregunta no está cubierta por el contenido del museo, te lo diré en lugar de inventar.',
-      enlaces: [['Salas del valle', 'index.html#salas'], ['Jugar', 'juego.html']]
+      enlaces: [['Salas del valle', 'indice.html#salas'], ['Jugar', 'juego.html']]
     }
   ];
 
@@ -294,7 +294,7 @@
       panel.classList.add('abierto');
       boton.setAttribute('aria-expanded', 'true');
       if (!lista.children.length) {
-        agregarMensaje('asistente', 'Hola. Puedo ayudarte con la historia del valle, sus culturas, sitios, talleres y materiales del museo. ¿Qué te gustaría saber?', [['Salas', 'index.html#salas'], ['Mapa', 'mapa.html']]);
+        agregarMensaje('asistente', 'Hola. Puedo ayudarte con la historia del valle, sus culturas, sitios, talleres y materiales del museo. ¿Qué te gustaría saber?', [['Salas', 'indice.html#salas'], ['Mapa', 'mapa.html']]);
       }
       setTimeout(() => input.focus(), 50);
     }
@@ -359,14 +359,14 @@
           const local = buscarLocal(texto);
           agregarMensaje('asistente', 'No se pudo conectar con la API del museo. Te respondo con la base local revisada, sin simular una conexión.');
           if (local) agregarMensaje('asistente', local.respuesta, local.enlaces);
-          else agregarMensaje('asistente', 'No tengo información suficiente sobre esa pregunta. Puedes revisar las salas del museo.', [['Salas', 'index.html#salas']]);
+          else agregarMensaje('asistente', 'No tengo información suficiente sobre esa pregunta. Puedes revisar las salas del museo.', [['Salas', 'indice.html#salas']]);
         }
       } else {
         setTimeout(() => {
           espera.remove();
           const local = buscarLocal(texto);
           if (local) agregarMensaje('asistente', local.respuesta, local.enlaces);
-          else agregarMensaje('asistente', 'No tengo información suficiente sobre esa pregunta en el contenido revisado del museo. No voy a inventar datos. Puedes revisar las salas, el mapa y los talleres.', [['Salas', 'index.html#salas'], ['Mapa', 'mapa.html'], ['Talleres', 'talleres.html']]);
+          else agregarMensaje('asistente', 'No tengo información suficiente sobre esa pregunta en el contenido revisado del museo. No voy a inventar datos. Puedes revisar las salas, el mapa y los talleres.', [['Salas', 'indice.html#salas'], ['Mapa', 'mapa.html'], ['Talleres', 'talleres.html']]);
         }, 450);
       }
 

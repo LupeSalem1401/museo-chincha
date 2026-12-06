@@ -260,6 +260,16 @@ DROP POLICY IF EXISTS "usuarios lectura panel" ON public.usuarios;
 CREATE POLICY "usuarios lectura panel" ON public.usuarios
     FOR SELECT TO anon, authenticated USING (TRUE);
 
+-- Usuarios: el administrador puede actualizar su contraseña al volver a registrarse.
+DROP POLICY IF EXISTS "usuarios actualizar" ON public.usuarios;
+CREATE POLICY "usuarios actualizar" ON public.usuarios
+    FOR UPDATE TO anon, authenticated USING (TRUE) WITH CHECK (TRUE);
+
+-- Usuarios: al abrir el índice se elimina la cuenta admin para registrar una nueva contraseña.
+DROP POLICY IF EXISTS "usuarios eliminar" ON public.usuarios;
+CREATE POLICY "usuarios eliminar" ON public.usuarios
+    FOR DELETE TO anon, authenticated USING (TRUE);
+
 -- ============================================================
 -- PERMISOS DE TABLA (necesarios además de las políticas RLS)
 -- ============================================================
@@ -268,7 +278,7 @@ GRANT SELECT, INSERT, UPDATE ON public.donaciones TO anon, authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.talleres TO anon, authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.niveles_donacion TO anon, authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.inscripciones_taller TO anon, authenticated;
-GRANT SELECT, INSERT ON public.usuarios TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.usuarios TO anon, authenticated;
 
 -- ============================================================
 -- NIVELES DE DONACIÓN INICIALES (editable desde admin.html)

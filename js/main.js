@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (msg) {
         const nivel = [...lista].filter((el) => el.classList.contains('desbloqueada')).pop();
         const extra = nivel ? ` Nivel alcanzado: ${nivel.querySelector('strong')?.textContent}.` : '';
-        msg.innerHTML = `¡Gracias, mecenas de Chincha! Demo registrado.${extra} <a href="index.html" style="color:#ffe9a8">Volver al índice →</a>`;
+        msg.innerHTML = `¡Gracias, mecenas de Chincha! Demo registrado.${extra} <a href="indice.html" style="color:#ffe9a8">Volver al índice →</a>`;
         msg.hidden = false;
         msg.scrollIntoView({ behavior: 'smooth' });
       }

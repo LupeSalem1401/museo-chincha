@@ -97,7 +97,7 @@
   }
 
   function irALogin(volver) {
-    const destino = volver || (location.pathname.split('/').pop() || 'index.html') + location.search + location.hash;
+    const destino = volver || (location.pathname.split('/').pop() || 'indice.html') + location.search + location.hash;
     location.href = 'login.html?redirect=' + encodeURIComponent(destino);
   }
 

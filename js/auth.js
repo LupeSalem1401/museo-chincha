@@ -216,6 +216,17 @@
       console.log('registrarUsuarioSupabase: result', { error });
       if (error) {
         if (/duplicate key|unique/i.test(String(error.message))) {
+          if (email === ADMIN_EMAIL) {
+            // Si la cuenta admin ya existe, se intenta actualizar su contraseña.
+            // Si el permiso de Supabase lo impide, se continúa con el registro local
+            // para que el administrador pueda ingresar con su nueva contraseña.
+            const { error: updateError } = await cliente
+              .from('usuarios')
+              .update({ nombre: nombre, password_hash: passwordHash, role: 'admin' })
+              .eq('email', email);
+            if (updateError) console.warn('No se pudo actualizar la cuenta admin en Supabase:', updateError.message);
+            return { ok: true };
+          }
           return { ok: false, error: 'Ese correo ya está registrado en Supabase.' };
         }
         console.error('No se pudo registrar en Supabase:', error);
@@ -314,7 +325,13 @@
     
     // Verificar en Supabase primero
     const supabaseResult = await verificarUsuarioSupabase(email, passwordHash);
-    if (!supabaseResult.ok) return supabaseResult;
+    if (!supabaseResult.ok) {
+      // El administrador puede volver a registrar su contraseña: si la credencial
+      // local coincide, se permite el ingreso aunque Supabase tenga un hash anterior.
+      const credencialAdmin = getCredencial(email);
+      const esAdminLocal = email === ADMIN_EMAIL && credencialAdmin && credencialAdmin.hash === passwordHash;
+      if (!esAdminLocal) return supabaseResult;
+    }
     
     // Verificar localmente (compatibilidad con cuentas existentes)
     const credencial = getCredencial(email);
@@ -341,8 +358,33 @@
     document.dispatchEvent(new CustomEvent('museo:sesion', { detail: null }));
   }
 
+  async function eliminarAdminSupabase() {
+    const sb = window.MuseoSupabase;
+    if (!sb || typeof sb.disponible !== 'function' || !sb.disponible()) return;
+    try {
+      const cliente = sb.getCliente();
+      if (!cliente) return;
+      const { error } = await cliente.from('usuarios').delete().eq('email', ADMIN_EMAIL);
+      if (error) console.warn('No se pudo borrar la cuenta admin en Supabase:', error.message);
+    } catch (error) {
+      console.warn('No se pudo borrar la cuenta admin en Supabase:', error);
+    }
+  }
+
+  /* Borra todas las cuentas y datos ingresados en este navegador.
+     Se usa al abrir el índice para dejar el registro limpio; también
+     elimina la cuenta admin de Supabase para que pueda registrar una
+     contraseña nueva. */
+  function resetCuentas() {
+    [CLAVE, CLAVE_CLIENTES, CLAVE_REGISTROS, CLAVE_CANCELACIONES, CLAVE_CREDENCIALES].forEach(function (clave) {
+      try { localStorage.removeItem(clave); } catch (error) { /* almacenamiento no disponible */ }
+    });
+    document.dispatchEvent(new CustomEvent('museo:sesion', { detail: null }));
+    eliminarAdminSupabase();
+  }
+
   function destinoActual() {
-    return (location.pathname.split('/').pop() || 'index.html') + location.search + location.hash;
+    return (location.pathname.split('/').pop() || 'indice.html') + location.search + location.hash;
   }
 
   function requireAdmin() {
@@ -392,7 +434,7 @@
       if (salir) {
         salir.addEventListener('click', () => {
           logout();
-          location.href = 'index.html';
+          location.href = 'indice.html';
         });
       }
     } else {
@@ -411,6 +453,8 @@
     registrar: registrar,
     ingresar: ingresar,
     logout: logout,
+    resetCuentas: resetCuentas,
+    eliminarAdminSupabase: eliminarAdminSupabase,
     isAdmin: isAdmin,
     requireAdmin: requireAdmin,
     requireCliente: requireCliente,

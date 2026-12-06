@@ -222,7 +222,7 @@ router.post('/asistente', asyncHandler(async (req, res) => {
     modo: 'local',
     respuesta: 'El asistente local ya está disponible en el sitio. Con el backend puedes extenderlo con un proveedor de IA, pero no hay credenciales configuradas. Usa las secciones Salas, Línea de tiempo, Mapa o Juego para respuestas seguras basadas en el contenido revisado.',
     enlaces: [
-      { nombre: 'Salas', href: 'index.html#salas' },
+      { nombre: 'Salas', href: 'indice.html#salas' },
       { nombre: 'Línea de tiempo', href: 'linea-tiempo.html' },
       { nombre: 'Mapa', href: 'mapa.html' },
       { nombre: 'Jugar', href: 'juego.html' }

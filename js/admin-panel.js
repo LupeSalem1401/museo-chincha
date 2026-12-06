@@ -101,7 +101,7 @@
     if (salir) {
       salir.addEventListener('click', () => {
         auth.logout();
-        location.href = 'index.html';
+        location.href = 'indice.html';
       });
     }
 

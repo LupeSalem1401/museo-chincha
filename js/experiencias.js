@@ -427,7 +427,7 @@
       let mensaje = 'Puedes seguir explorando las salas para reforzar lo aprendido.';
       if (pct >= 90) mensaje = '¡Excelente! Dominas el contenido del museo.';
       else if (pct >= 60) mensaje = '¡Buen recorrido! Ya conoces lo esencial del valle.';
-      resultado.innerHTML = '<div class="quiz-resultado"><span class="etiqueta">Resultado</span><div class="puntaje">' + estado.puntaje + '/' + total + '</div><p>' + esc(mensaje) + '</p><p><strong>Modo:</strong> ' + (estado.modo === 'api' ? 'API del museo' : 'local, sin guardar en servidor') + '</p><div class="quiz-acciones"><button type="button" class="btn btn-oro" id="quiz-reiniciar">Volver a jugar</button><a class="btn btn-piedra" href="index.html#salas">Ver las salas</a></div></div>';
+      resultado.innerHTML = '<div class="quiz-resultado"><span class="etiqueta">Resultado</span><div class="puntaje">' + estado.puntaje + '/' + total + '</div><p>' + esc(mensaje) + '</p><p><strong>Modo:</strong> ' + (estado.modo === 'api' ? 'API del museo' : 'local, sin guardar en servidor') + '</p><div class="quiz-acciones"><button type="button" class="btn btn-oro" id="quiz-reiniciar">Volver a jugar</button><a class="btn btn-piedra" href="indice.html#salas">Ver las salas</a></div></div>';
       const reiniciar = $('#quiz-reiniciar');
       if (reiniciar) reiniciar.addEventListener('click', () => {
         intro.hidden = false;
@@ -530,7 +530,7 @@
         '<dt>Período</dt><dd>' + esc(p.periodo) + '</dd><dt>Material o técnica</dt><dd>' + esc(p.material) + '</dd>' +
         '<dt>Función o contexto</dt><dd>' + esc(p.funcion) + '</dd><dt>Procedencia / fuente</dt><dd>' + esc(p.procedencia) + '</dd>' +
         '<dt>Advertencia</dt><dd>' + esc(p.tipo === 'ilustracion' || p.tipo === 'mapa' ? 'Es un recurso gráfico educativo, no una fotografía de una pieza arqueológica auténtica.' : 'Registro del proyecto; no se certifica autenticidad ni contexto de excavación.') + '</dd></dl>' +
-        '<div class="acciones"><a class="btn btn-oro" href="' + esc(D.culturas.find((c) => c.id === p.cultura)?.enlace || 'index.html') + '">Ver sala →</a><button type="button" class="btn btn-piedra" data-cerrar>Volver al catálogo</button></div>';
+        '<div class="acciones"><a class="btn btn-oro" href="' + esc(D.culturas.find((c) => c.id === p.cultura)?.enlace || 'indice.html') + '">Ver sala →</a><button type="button" class="btn btn-piedra" data-cerrar>Volver al catálogo</button></div>';
       dialogo.querySelector('.cerrar').addEventListener('click', () => dialogo.close());
       const cerrar = dialogo.querySelector('[data-cerrar]');
       if (cerrar) cerrar.addEventListener('click', () => dialogo.close());
